@@ -1,18 +1,18 @@
 # Architecture
 
-This document explains how `ngx-mq` is put together internally. It is aimed at contributors and
-maintainers; consumers only need the [README](./README.md).
+This document explains how `ngx-mq` is put together internally. It is written for contributors and
+maintainers. Consumers need only the [README](./README.md).
 
 ## Design goals
 
-- **One signal per query.** A given media query is observed once, no matter how many components ask
+- **One signal per query.** Each media query is observed once, no matter how many components ask
   for it.
 - **No manual cleanup.** Listeners are bound to Angular's `DestroyRef` and removed automatically.
 - **SSR-safe by construction.** When `matchMedia` is absent the API still returns a valid signal.
 - **Public API only.** The runtime is built on documented Angular APIs (`signal`, `computed`,
-  `inject`, `DestroyRef`) so it stays resilient across Angular versions.
-- **Dev ergonomics, zero prod cost.** Validation and assertions live behind `isDevMode()` and tree
-  shake out of production builds.
+  `inject`, `DestroyRef`). It therefore stays stable across Angular versions.
+- **Development checks at zero production cost.** Validation and assertions live behind
+  `isDevMode()` and tree-shake out of production builds.
 
 ## Layered structure
 
@@ -31,22 +31,22 @@ maintainers; consumers only need the [README](./README.md).
                        utils/            breakpoint resolution, epsilon, query normalization
 ```
 
-Each layer depends only on the layer below it. Public helpers never touch the registry directly;
-they go through `createConsumer`.
+Each layer depends only on the layer below it. Public helpers never touch the registry directly.
+They go through `createConsumer`.
 
 ## Module map
 
-| Module                          | Responsibility                                                        |
-| ------------------------------- | -------------------------------------------------------------------- |
-| `lib/api.ts`                    | Public query helpers. Build a query string, delegate, attach a label |
-| `lib/composition.ts`            | `and` / `or` / `not` over existing boolean signals                   |
-| `lib/core.ts`                   | `createConsumer`: resolve SSR value, retain a signal, wrap it        |
-| `lib/mql-registry/`             | The shared registry of `MediaQueryList` handles and signals          |
-| `lib/tokens.ts`                 | Injection tokens for breakpoints, epsilon, and the SSR value         |
-| `lib/providers.ts`              | `provide*` helpers and the built-in presets                          |
-| `lib/utils/breakpoints.utils.ts`| Breakpoint resolution, epsilon application, validation               |
-| `lib/utils/common.utils.ts`     | Media-query string normalization                                     |
-| `lib/constants.ts`              | Preset breakpoint maps and the default epsilon                       |
+| Module                           | Responsibility                                                       |
+| -------------------------------- | -------------------------------------------------------------------- |
+| `lib/api.ts`                     | Public query helpers. Build a query string, delegate, attach a label |
+| `lib/composition.ts`             | `and` / `or` / `not` over existing boolean signals                   |
+| `lib/core.ts`                    | `createConsumer` resolves the SSR value, retains a signal, wraps it  |
+| `lib/mql-registry/`              | The shared registry of `MediaQueryList` handles and signals          |
+| `lib/tokens.ts`                  | Injection tokens for breakpoints, epsilon, and the SSR value         |
+| `lib/providers.ts`               | `provide*` helpers and the built-in presets                          |
+| `lib/utils/breakpoints.utils.ts` | Breakpoint resolution, epsilon application, validation               |
+| `lib/utils/common.utils.ts`      | Media-query string normalization                                     |
+| `lib/constants.ts`               | Preset breakpoint maps and the default epsilon                       |
 
 ## Request flow
 
@@ -66,27 +66,27 @@ up('lg')
 ```
 
 The returned signal is a `computed` wrapper around the registry's writable signal. Components read it
-like any other signal, and Angular's reactivity propagates `matchMedia` changes automatically.
+like any other signal. Angular's reactivity propagates `matchMedia` changes on its own.
 
 ## The query registry
 
 The registry is the core of the library. It implements two patterns:
 
-- **Flyweight:** one `MediaQueryList` and one `WritableSignal<boolean>` exist per unique query
+- **Flyweight.** One `MediaQueryList` and one `WritableSignal<boolean>` exist per unique query
   string, shared by every caller.
-- **Multiton:** the registry is a single `Map<string, MqHandle>` keyed by query string.
+- **Multiton.** The registry is a single `Map<string, MqHandle>` keyed by query string.
 
-It is stored on `globalThis` under a `Symbol.for('ngx-mq:mql-registry')` key, so a single instance is
-shared even if the library is loaded from more than one bundle in the same realm.
+It lives on `globalThis` under the key `Symbol.for('ngx-mq:mql-registry')`. One instance is therefore
+shared even when the library is loaded from more than one bundle in the same realm.
 
 Each entry is an `MqHandle`:
 
 ```ts
 interface MqHandle {
-  mql: MediaQueryList;                 // the native query
-  signal: WritableSignal<boolean>;     // current match state
+  mql: MediaQueryList; // the native query
+  signal: WritableSignal<boolean>; // current match state
   onChange: (e?: MediaQueryListEvent) => void;
-  retainers: Set<DestroyRef>;          // who currently depends on this entry
+  retainers: Set<DestroyRef>; // who currently depends on this entry
 }
 ```
 
@@ -96,50 +96,46 @@ interface MqHandle {
 
 - **`retain(query, token, ssrValue)`** creates the handle on first use (calling `matchMedia` and
   attaching a `change` listener), adds `token` to `retainers`, and returns the read-only signal.
-- **`release(query, token)`** removes `token` from `retainers`. When the set becomes empty it detaches
-  the listener and deletes the map entry, so nothing leaks.
+- **`release(query, token)`** removes `token` from `retainers`. When the set becomes empty, it
+  detaches the listener and deletes the map entry. Nothing leaks.
 
-`retainUntilDestroy` (in `mql-registry.extensions.ts`) ties this to Angular: it injects the current
+`retainUntilDestroy` in `mql-registry.extensions.ts` ties this to Angular. It injects the current
 `DestroyRef`, uses it as the retain token, and registers `release` in `destroyRef.onDestroy(...)`.
 The `DestroyRef` is both the identity of the retainer and the cleanup trigger.
 
-### Listener compatibility
-
-`mql-registry.listeners.ts` uses `addEventListener('change', ...)` where available and falls back to
-the deprecated `addListener` for older engines (for example Safari < 14).
-
 ## Server-side rendering
 
-`retain` checks `typeof globalThis.matchMedia !== 'function'`. On the server this is true, so it
-returns a fresh static `signal(ssrValue)` and never touches the registry or attaches listeners. The
-effective SSR value is resolved in `createConsumer` as `options.ssrValue ?? inject(NGX_MQ_SSR_VALUE)`,
-which defaults to `false`. After hydration the browser code path takes over and the signal reflects
-the live query.
+`retain` checks `typeof globalThis.matchMedia !== 'function'`. On the server the check is true.
+`retain` then returns a fresh static `signal(ssrValue)` and never touches the registry or attaches a
+listener. `createConsumer` resolves the effective SSR value as
+`options.ssrValue ?? inject(NGX_MQ_SSR_VALUE)`, with `false` as the default. After hydration the
+browser code path takes over and the signal reflects the live query.
 
 ## Composition
 
-`and` / `or` / `not` operate purely at the signal level: each returns a `computed` that reads its
-inputs. They do not create new registry entries, so composing helpers keeps the same shared listeners
-and the same automatic cleanup. Empty `and()` is `true` (vacuous truth) and empty `or()` is `false`.
+`and`, `or`, and `not` operate at the signal level. Each returns a `computed` reading its inputs.
+They create no registry entries of their own. Composed helpers therefore keep the same shared
+listeners and the same automatic cleanup. Empty `and()` is `true` (vacuous truth) and empty `or()`
+is `false`.
 
 ## Breakpoints and epsilon
 
-Breakpoint maps are provided through `MQ_BREAKPOINTS` and frozen at provide time by
-`normalizeBreakpoints` (keys trimmed, values validated in dev). `up` uses `min-width`; `down` and
-`between` use `max-width` with a small epsilon subtracted (`applyMaxEpsilon`, default `0.02`, from
-`MQ_BREAKPOINT_EPSILON`). The epsilon makes upper bounds exclusive so adjacent ranges such as
-`down('md')` and `up('md')` never both match.
+Breakpoint maps arrive through `MQ_BREAKPOINTS` and are frozen at provide time by
+`normalizeBreakpoints`, with keys trimmed and values validated in development. `up` uses
+`min-width`. `down` and `between` use `max-width` with a small epsilon subtracted by
+`applyMaxEpsilon`, `0.02` by default from `MQ_BREAKPOINT_EPSILON`. The epsilon makes upper bounds
+exclusive. Adjacent ranges such as `down('md')` and `up('md')` therefore never both match.
 
-## Development vs production
+## Development and production
 
 Every assertion and validation is wrapped in `isDevMode()`:
 
-- injection-context checks in the public helpers,
-- "breakpoint not found" and "no breakpoints provided" errors,
-- epsilon and breakpoint-value validation,
-- signal `debugName` assignment.
+- injection-context checks in the public helpers
+- the "breakpoint not found" and "no breakpoints provided" errors
+- epsilon and breakpoint-value validation
+- signal `debugName` assignment
 
-In production these branches are dropped, and the package is marked `sideEffects: false` so unused
+Production builds drop these branches. The package is marked `sideEffects: false`, which lets unused
 helpers tree-shake away.
 
 ## Testing

@@ -1,8 +1,8 @@
 import { signal as createSignal, Signal, WritableSignal } from '@angular/core';
-import { addChangeListenerToMql, removeChangeListenerFromMql } from './mql-registry.listeners';
 import { MqlRegistry, MqRetainToken, MqHandle } from './mql-registry.models';
 
 const REGISTRY_KEY: symbol = Symbol.for('ngx-mq:mql-registry');
+const CHANGE_EVENT = 'change';
 
 const getRegistry = (): MqlRegistry => {
   const realmGlobal: Record<PropertyKey, unknown> = globalThis;
@@ -16,7 +16,7 @@ const createMqHandle = (query: string): MqHandle => {
 
   const onChange = (event?: MediaQueryListEvent) => signal.set(event?.matches ?? mql.matches);
 
-  addChangeListenerToMql(mql, onChange);
+  mql.addEventListener(CHANGE_EVENT, onChange);
 
   return { mql, signal, onChange, retainers: new Set() };
 };
@@ -51,7 +51,7 @@ export function release(query: string, token: MqRetainToken): boolean {
   const removed: boolean = handle.retainers.delete(token);
 
   if (handle.retainers.size === 0) {
-    removeChangeListenerFromMql(handle.mql, handle.onChange);
+    handle.mql.removeEventListener(CHANGE_EVENT, handle.onChange);
     registry.delete(query);
   }
 
@@ -72,7 +72,7 @@ export function _resetRegistry(): void {
   const registry: MqlRegistry = getRegistry();
 
   registry.forEach((handle: MqHandle) => {
-    removeChangeListenerFromMql(handle.mql, handle.onChange);
+    handle.mql.removeEventListener(CHANGE_EVENT, handle.onChange);
   });
 
   registry.clear();

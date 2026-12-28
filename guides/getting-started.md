@@ -5,23 +5,24 @@ category: Guides
 
 # Getting Started
 
-`ngx-mq` turns CSS media queries and breakpoints into Angular **signals**, with
-automatic cleanup and SSR safety.
+`ngx-mq` turns CSS media queries and breakpoints into Angular signals, with shared listeners,
+automatic cleanup, and SSR safety.
 
 ## Install
 
-Pick the version that matches your Angular setup:
-
 ```bash
-# Angular 20-22
-npm install ngx-mq@3
-
-# Angular 19
-npm install ngx-mq@2
-
-# Angular 16-18
-npm install ngx-mq@1
+npm install ngx-mq
 ```
+
+The major version follows Angular's. Pick the line matching your Angular major:
+
+| Angular  | Package     |
+| -------- | ----------- |
+| 22       | `ngx-mq@22` |
+| 21       | `ngx-mq@21` |
+| 20       | `ngx-mq@3`  |
+| 19       | `ngx-mq@2`  |
+| 16 to 18 | `ngx-mq@1`  |
 
 ## Configure breakpoints
 
@@ -67,11 +68,10 @@ export class AppComponent {
 }
 ```
 
-Each helper returns a `Signal<boolean>` that updates reactively as the viewport
-changes. The underlying `matchMedia` listener is shared across callers and removed
-automatically when the owning context is destroyed.
+Each helper returns a `Signal<boolean>`. It updates as the viewport changes. One `matchMedia`
+listener serves every caller of the same query and goes away when the owning context is destroyed.
 
 ## Next steps
 
-- [SSR](./ssr.md) - render safely on the server.
-- [Recipes](./recipes.md) - common patterns and composition.
+- [SSR](./ssr.md) covers what every signal reports on the server.
+- [Recipes](./recipes.md) collects common patterns and composition.

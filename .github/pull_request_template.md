@@ -1,16 +1,10 @@
-### Description
+### Summary
 
-Briefly describe the purpose of this PR.
-
-### Type of Change
-
-- [ ] Bug fix
-- [ ] Feature
-- [ ] Refactor
-- [ ] Docs
+What changes and why.
 
 ### Checklist
 
-- [ ] Builds and tests pass
-- [ ] Code follows ESLint/Prettier rules
-- [ ] Docs updated if needed
+- [ ] `npm run lint`, `npm run format:check`, `npm run test:coverage`, `npm run build`, and `npm run size` pass
+- [ ] Tests cover the behavior change. Coverage stays at 100%
+- [ ] README, guides, and TSDoc comments reflect any public API change
+- [ ] CHANGELOG has an entry under Unreleased

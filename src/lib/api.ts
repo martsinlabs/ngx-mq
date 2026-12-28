@@ -258,6 +258,36 @@ export function prefersContrast(
 }
 
 /**
+ * Tracks whether the user agent enforces a limited color palette via
+ * `(forced-colors: ...)`, for example Windows High Contrast mode.
+ *
+ * @param value - `'active'` or `'none'`.
+ * @param options - Optional per-call settings ({@link CreateMediaQueryOptions}).
+ * @returns A `Signal<boolean>` that is `true` while forced colors matches `value`.
+ *
+ * @remarks Must be called within an Angular
+ * [injection context](https://angular.dev/guide/di/dependency-injection-context).
+ *
+ * @example
+ * ```ts
+ * readonly isForcedColors = forcedColors('active');
+ * ```
+ *
+ * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors | MDN: forced-colors}
+ * @category Media Features
+ */
+export function forcedColors(value: 'active' | 'none', options?: CreateMediaQueryOptions): Signal<boolean> {
+  isDevMode() && assertInInjectionContext(forcedColors);
+
+  const query: string = normalizeQuery(`(forced-colors: ${value})`);
+  const consumer: Signal<boolean> = createConsumer(query, options);
+
+  consumer.toString = () => createConsumerLabel(`forcedColors(${value})`);
+
+  return consumer;
+}
+
+/**
  * Tracks whether the **primary** input device can hover via `(hover: hover)`.
  *
  * @param options - Optional per-call settings ({@link CreateMediaQueryOptions}).

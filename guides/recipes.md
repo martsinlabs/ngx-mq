@@ -5,11 +5,11 @@ category: Guides
 
 # Recipes
 
-Practical patterns built from the `ngx-mq` helpers.
+Patterns built from the `ngx-mq` helpers.
 
 ## Reusable viewport helpers
 
-Wrap the breakpoint helpers into named functions you can share across components.
+Wrap the breakpoint helpers into named functions shared across components.
 
 ```ts
 // viewport.ts
@@ -29,18 +29,18 @@ export class HeaderComponent {
 
 ## Compose conditions
 
-Combine any boolean signals with {@link and}, {@link or} and {@link not}.
+{@link and}, {@link or}, and {@link not} combine any boolean signals.
 
 ```ts
 import { and, or, not, up, down, hover, orientation, reducedMotion } from 'ngx-mq';
 
-// Large screen, in landscape, with a hover-capable pointer
+// Large screen in landscape with a hover-capable pointer
 readonly isLandscapeDesktop = and(up('lg'), orientation('landscape'), hover());
 
-// Small screens OR a reduced-motion preference
+// Small screen or a reduced-motion preference
 readonly prefersSimpleUi = or(down('md'), reducedMotion());
 
-// Devices without hover (touch-like): there is no direct inverse helper for hover()
+// Touch-like devices, since hover() has no inverse helper
 readonly isTouchLike = not(hover());
 ```
 
@@ -54,7 +54,7 @@ export class ThemeService {
 }
 ```
 
-## Detect an installed PWA
+## Installed PWA
 
 ```ts
 import { displayMode } from 'ngx-mq';
@@ -62,7 +62,7 @@ import { displayMode } from 'ngx-mq';
 readonly isInstalledPwa = displayMode('standalone');
 ```
 
-## Touch vs precise pointers
+## Coarse and fine pointers
 
 ```ts
 import { pointer, anyPointer } from 'ngx-mq';
@@ -71,7 +71,7 @@ readonly isTouch = pointer('coarse');
 readonly hasFinePointer = anyPointer('fine');
 ```
 
-## Respect reduced motion
+## Reduced motion
 
 ```ts
 import { reducedMotion } from 'ngx-mq';
@@ -81,10 +81,9 @@ export class AnimationService {
 }
 ```
 
-## Anything else
+## Any other media feature
 
-For features without a dedicated helper, drop down to {@link matchMediaSignal}
-with a raw CSS media query.
+{@link matchMediaSignal} takes a raw CSS media query for features without a dedicated helper.
 
 ```ts
 import { matchMediaSignal } from 'ngx-mq';

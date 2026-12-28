@@ -12,6 +12,7 @@ import {
   displayMode,
   reducedMotion,
   prefersContrast,
+  forcedColors,
   hover,
   anyHover,
   pointer,
@@ -103,6 +104,16 @@ describe('Public API', () => {
       expect(isSignal(signal)).toBe(true);
       expect(typeof signal()).toBe('boolean');
       expect(signal.toString()).toContain('prefersContrast');
+    });
+  });
+
+  describe('forcedColors()', () => {
+    it('should return a boolean signal', () => {
+      const signal = TestBed.runInInjectionContext(() => forcedColors('active'));
+
+      expect(isSignal(signal)).toBe(true);
+      expect(typeof signal()).toBe('boolean');
+      expect(signal.toString()).toContain('forcedColors');
     });
   });
 
