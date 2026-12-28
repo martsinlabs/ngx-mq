@@ -43,6 +43,15 @@ describe('MQL Registry', () => {
       expect(registry.size).toBe(1);
     });
 
+    it('should attach one change listener when the query is first retained', () => {
+      retain(query, createToken(), false);
+      retain(query, createToken(), false);
+      const handle = _getRegistry().get(query)!;
+
+      expect(handle.mql.addEventListener).toHaveBeenCalledTimes(1);
+      expect(handle.mql.addEventListener).toHaveBeenCalledWith('change', handle.onChange);
+    });
+
     it('should update the signal when the media query changes', () => {
       const signal: Signal<boolean> = retain(query, createToken(), false);
       const handle = _getRegistry().get(query)!;
@@ -65,6 +74,16 @@ describe('MQL Registry', () => {
 
       expect(released).toBe(true);
       expect(_getRegistry().has(query)).toBe(false);
+    });
+
+    it('should detach the change listener when the last retainer is released', () => {
+      const token: MqRetainToken = createToken();
+
+      retain(query, token, false);
+      const handle = _getRegistry().get(query)!;
+      release(query, token);
+
+      expect(handle.mql.removeEventListener).toHaveBeenCalledWith('change', handle.onChange);
     });
 
     it('should return false when releasing non-existing query', () => {

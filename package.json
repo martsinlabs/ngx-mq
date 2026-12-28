@@ -1,7 +1,7 @@
 {
   "name": "ngx-mq",
-  "version": "3.1.0",
-  "description": "Signal-powered breakpoints and media queries for Angular. SSR-safe, zoneless-ready, no RxJS.",
+  "version": "22.0.0",
+  "description": "Small, reactive, and SSR-safe media queries for Angular. Every breakpoint and media feature as a Signal<boolean>.",
   "repository": {
     "type": "git",
     "url": "https://github.com/martsinlabs/ngx-mq.git"
@@ -10,7 +10,6 @@
   "bugs": {
     "url": "https://github.com/martsinlabs/ngx-mq/issues"
   },
-  "main": "index.js",
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
@@ -22,6 +21,7 @@
     "docs": "typedoc",
     "size": "size-limit",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "clean": "rimraf dist"
   },
   "keywords": [
@@ -41,7 +41,7 @@
   "sideEffects": false,
   "author": "Myroslav Martsin",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.22.3"
   },
   "publishConfig": {
     "provenance": true,
@@ -51,28 +51,35 @@
     "demo"
   ],
   "peerDependencies": {
-    "@angular/common": ">=20 <23",
-    "@angular/core": ">=20 <23"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "^2.6.0",
-    "@analogjs/vitest-angular": "^2.6.0",
+    "@analogjs/vite-plugin-angular": "^3.2.1",
+    "@analogjs/vitest-angular": "^3.2.1",
+    "@angular/build": "^22.3.2",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
     "@size-limit/preset-small-lib": "^12.1.0",
-    "@typescript-eslint/eslint-plugin": "^8.46.1",
-    "@typescript-eslint/parser": "^8.46.1",
+    "@typescript-eslint/eslint-plugin": "^8.78.0",
+    "@typescript-eslint/parser": "^8.78.0",
     "@vitest/coverage-v8": "^4.1.8",
-    "concurrently": "^9.2.1",
     "eslint": "^9.38.0",
     "eslint-config-prettier": "^10.1.8",
     "jsdom": "^26.1.0",
-    "ng-packagr": "^20.3.0",
+    "ng-packagr": "^22.3.0",
     "prettier": "^3.6.2",
     "rimraf": "^6.0.1",
+    "rxjs": "~7.8.0",
     "size-limit": "^12.1.0",
     "typedoc": "^0.28.19",
     "typedoc-material-theme": "^1.4.1",
-    "typescript": "^5.5",
+    "typescript": "~6.0.0",
     "vite": "^7.1.5",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.8",
+    "zone.js": "~0.16.4"
   }
 }

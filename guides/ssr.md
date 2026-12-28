@@ -3,34 +3,29 @@ title: SSR
 category: Guides
 ---
 
-# Server-Side Rendering
+# Server-side rendering
 
-On the server there is no `matchMedia`, so a query has no real result to report.
-`ngx-mq` stays safe by returning a **static value** during SSR, then taking over
-the real query once the app hydrates in the browser.
+The server has no `matchMedia`. Queries there have no result to report. During server rendering
+every helper returns a static value. Once the application hydrates in the browser, the signal
+switches to the live query.
 
-## Set the app-wide SSR value
+## Set the application-wide value
 
-Use {@link provideSsrValue} to choose what every signal reports on the server.
-It defaults to `false`.
+{@link provideSsrValue} chooses what every signal reports on the server. The default is `false`.
 
 ```ts
 import { provideSsrValue, provideTailwindBreakpoints } from 'ngx-mq';
 import { provideClientHydration } from '@angular/platform-browser';
 
 export const appConfig = {
-  providers: [
-    provideClientHydration(),
-    provideTailwindBreakpoints(),
-    provideSsrValue(false),
-  ],
+  providers: [provideClientHydration(), provideTailwindBreakpoints(), provideSsrValue(false)],
 };
 ```
 
 ## Override per call
 
-Any helper accepts a per-call `ssrValue` that wins over the app-wide default.
-This is useful when a specific query should assume a different server value.
+Every helper accepts an `ssrValue` option, which wins over the application-wide value for this one
+signal.
 
 ```ts
 import { up } from 'ngx-mq';
@@ -41,10 +36,9 @@ readonly isDesktop = up('lg', { ssrValue: true });
 
 ## How it behaves
 
-1. **Server render** - the signal returns the resolved `ssrValue` (per-call value,
-   else the app-wide default, else `false`). No listeners are created.
-2. **Hydration** - in the browser the signal switches to the live `matchMedia`
-   result and updates reactively from then on.
+1. On the server the signal returns the per-call option when given, otherwise the application-wide
+   value, otherwise `false`. No listener is created.
+2. After hydration the signal reads the live `matchMedia` result and updates from then on.
 
-> **Tip:** Choose an `ssrValue` that matches your most common or most layout-stable
-> case to minimize a visible shift right after hydration.
+Choose the value matching your most common layout. The first paint after hydration then shifts as
+little as possible.

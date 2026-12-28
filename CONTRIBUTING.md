@@ -1,17 +1,15 @@
 # Contributing to ngx-mq
 
-Thanks for your interest in improving `ngx-mq`. This guide covers everything you need to set up the
-project, make a change, and open a pull request that passes CI on the first try.
+Thanks for your interest in improving `ngx-mq`. This guide covers the setup, the workflow, and the
+branch model. Pull requests following it pass CI on the first try.
 
 ## Prerequisites
 
-- **Node.js 20 or later** (CI runs on Node 22)
-- **npm** (the repository ships an `.npmrc`, so a plain `npm install` resolves all dependencies)
+Node.js 22.22 or later with its bundled npm. Angular 22 requires this version. CI runs on Node 22.
 
 ## Getting started
 
-If this is your first contribution, **fork the repository** first so you can push your branch and
-open a pull request from your fork.
+Fork the repository first. The pull request then comes from a branch on your fork.
 
 ```bash
 # Clone your fork
@@ -29,37 +27,42 @@ npm start
 
 ## Project structure
 
-| Path           | Purpose                                                        |
-| -------------- | ------------------------------------------------------------- |
-| `src/lib`      | Library source (public API, providers, tokens, registry)      |
-| `src/index.ts` | Public entry point. Anything exported here is part of the API |
-| `guides/`      | Markdown guide pages rendered into the docs site              |
-| `demo/`        | Standalone Angular app for manual testing                     |
+| Path                 | Purpose                                                       |
+| -------------------- | ------------------------------------------------------------- |
+| `src/lib`            | Library source (public API, providers, tokens, registry)      |
+| `src/index.ts`       | Public entry point. Anything exported here is part of the API |
+| `guides/`            | Markdown guide pages rendered into the docs site              |
+| `demo/`              | Standalone Angular app for manual testing                     |
+| `scripts/`           | Release tooling run by the publish workflow                   |
+| `.github/workflows/` | CI, the docs site deployment, and publishing to npm           |
 
-For a deeper look at the internal design (the query registry, lifecycle, and SSR handling), see
+The internal design (the query registry, lifecycle, and SSR handling) is in
 [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ## Development workflow
 
-| Command                 | What it does                                      |
-| ----------------------- | ------------------------------------------------- |
-| `npm run build`         | Build the library with ng-packagr                 |
-| `npm run build:watch`   | Rebuild on change                                 |
-| `npm test`              | Run the Vitest suite once                          |
-| `npm run test:watch`    | Run Vitest in watch mode                           |
-| `npm run test:coverage` | Run tests with coverage                            |
-| `npm run lint`          | Lint with ESLint                                   |
-| `npm run lint:fix`      | Lint and auto-fix                                  |
-| `npm run format`        | Format with Prettier                               |
-| `npm run size`          | Check the gzipped bundle against the size budget   |
-| `npm run docs`          | Generate the API documentation locally             |
+| Command                 | What it does                                     |
+| ----------------------- | ------------------------------------------------ |
+| `npm run build`         | Build the library with ng-packagr                |
+| `npm run build:watch`   | Rebuild on change                                |
+| `npm test`              | Run the Vitest suite once                        |
+| `npm run test:watch`    | Run Vitest in watch mode                         |
+| `npm run test:coverage` | Run tests with coverage                          |
+| `npm run lint`          | Lint with ESLint                                 |
+| `npm run lint:fix`      | Lint and auto-fix                                |
+| `npm run format`        | Format with Prettier                             |
+| `npm run format:check`  | Report files Prettier would change               |
+| `npm run size`          | Check the gzipped bundle against the size budget |
+| `npm run docs`          | Generate the API documentation locally           |
 
 ## Before you open a pull request
 
-CI runs lint, tests, build, and the size check. Run them locally to match:
+CI runs lint, the format check, tests with coverage, the build, and the size check. Run them locally
+to match:
 
 ```bash
 npm run lint
+npm run format:check
 npm run test:coverage
 npm run build
 npm run size
@@ -67,8 +70,8 @@ npm run size
 
 Please also:
 
-- Add or update tests for any behavior change.
-- Update the README and TSDoc comments when you change the public API.
+- Add or update tests for any behavior change. Coverage stays at 100%.
+- Update the README and the TSDoc comments when you change the public API.
 - Keep changes focused: one logical change per pull request.
 
 ## Commit and branch conventions
@@ -89,22 +92,26 @@ Write commits in [Conventional Commits](https://www.conventionalcommits.org/en/v
 
 Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
 
-## Pull requests
+## Branch model and versions
 
-> **Do not open pull requests directly against `main`.** It is the upcoming development baseline and
-> may contain unreleased or experimental work.
+The major version of `ngx-mq` follows Angular's. `ngx-mq@22` runs on Angular 22. The package's own
+changes bump the minor and patch versions within the line. Each line opens when its Angular major
+ships and closes when Angular ends support for it.
 
-Each Angular major has its own release branch. Open your pull request against the branch that matches
-your target Angular version:
+| Branch | Angular | Status                                     |
+| ------ | ------- | ------------------------------------------ |
+| `main` | next    | Development. Every pull request lands here |
+| `22.x` | 22      | Current release line, npm tag `latest`     |
+| `21.x` | 21      | Fixes only, npm tag `v21-lts`              |
 
-| Branch   | Angular     |
-| -------- | ----------- |
-| `3.x.x`  | 20 - 22     |
-| `2.x.x`  | 19          |
-| `1.x.x`  | 16 - 18     |
+Open pull requests against `main`. Maintainers cherry-pick fixes into the release lines. The
+`3.x.x`, `2.x.x`, and `1.x.x` branches hold the releases for Angular 20 and older and receive no
+further changes.
 
-Future majors follow the same pattern. When you open the pull request, fill in the template and give
-a clear, concise description of what changed and why.
+Each release is a tag `v<major>.<minor>.<patch>` on the line's branch. The CHANGELOG lists what the
+release contains. The tag starts the publish workflow, which builds the package, stamps the measured
+bundle size into the shipped manifest as `bundleSize` through `scripts/stamp-bundle-size.mjs`, and
+publishes it to npm with provenance. The README size badge reads the field from the registry.
 
 ## Reporting issues
 

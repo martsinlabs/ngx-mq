@@ -3,7 +3,7 @@ name: Publish Package
 on:
   push:
     tags:
-      - 'v3.*.*'
+      - 'v*.*.*'
 
 jobs:
   publish:
@@ -17,30 +17,47 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Node 24 bundles an npm with trusted publishing support.
       - name: Set up Node environment
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
-
-      - run: npm install -g npm@latest
+          cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci --ignore-scripts
 
       - name: Build
         run: npm run build
 
-      - name: Determine npm dist-tag
-        id: disttag
+      # The README size badge reads `bundleSize` from the npm registry. The shipped manifest
+      # therefore carries the figure measured on this exact build.
+      - name: Stamp the measured bundle size into the shipped manifest
+        run: node scripts/stamp-bundle-size.mjs
+
+      # Pre-releases publish under `next`. Releases whose major is below the major of the current
+      # `latest` belong to a line in long-term support and publish under `v<major>-lts`. Every other
+      # release moves `latest`.
+      - name: Choose the npm dist-tag from the version
         run: |
           VERSION="$(node -p "require('./dist/package.json').version")"
-          if [[ "$VERSION" == *-* ]]; then
-            echo "tag=next" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=latest" >> "$GITHUB_OUTPUT"
-          fi
+          MAJOR="${VERSION%%.*}"
+          LATEST_MAJOR="$(npm view ngx-mq version | cut -d. -f1)"
+          case "$VERSION" in
+            *-*) NPM_TAG=next ;;
+            *)
+              if [ "$MAJOR" -lt "$LATEST_MAJOR" ]; then
+                NPM_TAG="v${MAJOR}-lts"
+              else
+                NPM_TAG=latest
+              fi
+              ;;
+          esac
+          echo "NPM_TAG=$NPM_TAG" >> "$GITHUB_ENV"
+          echo "Publishing $VERSION under the npm tag $NPM_TAG"
 
+      # Authenticates as the package's trusted publisher through the OIDC token of this run.
       - name: Publish
         working-directory: dist
-        run: npm publish --provenance --access public --tag ${{ steps.disttag.outputs.tag }}
+        run: npm publish --provenance --access public --tag "$NPM_TAG"

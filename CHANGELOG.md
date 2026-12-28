@@ -1,13 +1,29 @@
 # Changelog
 
-All notable changes to this project are documented in this file.
+All notable changes to this project are documented in this file. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The major version follows Angular's. Minor
+and patch versions within a line carry the package's own changes.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-For releases prior to `3.0.0`, see the [GitHub releases](https://github.com/martsinlabs/ngx-mq/releases).
+Releases before 3.0.0 are listed on the [tags page](https://github.com/martsinlabs/ngx-mq/tags).
 
 ## [Unreleased]
+
+### Added
+
+- `forcedColors()` media-feature helper.
+
+### Changed
+
+- **BREAKING:** the major version follows Angular's. `ngx-mq@22` runs on Angular 22 with the peer
+  range `^22.0.0`. The version jumps from 3.1.0 to 22.0.0. Angular 20 stays on `ngx-mq@3`.
+- Node 22.22.3 or later is required, in line with Angular 22.
+
+### Removed
+
+- **BREAKING:** `print()`. Browsers fire the `print` media query inconsistently. The window's
+  `beforeprint` and `afterprint` events report printing reliably.
+- The `addListener` fallback for browsers without `MediaQueryList.addEventListener`. Every browser
+  Angular 22 supports has the standard API.
 
 ## [3.1.0] - 2026-06-05
 
