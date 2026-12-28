@@ -8,6 +8,8 @@ Releases before 3.0.0 are listed on the [tags page](https://github.com/martsinla
 
 ## [Unreleased]
 
+## [22.0.0] - 2026-12-28
+
 ### Added
 
 - `forcedColors()` media-feature helper.
@@ -45,6 +47,7 @@ Releases before 3.0.0 are listed on the [tags page](https://github.com/martsinla
 - Replaced the internal use of Angular's private signal primitives with the public
   `computed()` API, reducing the risk of breakage across Angular versions.
 
-[unreleased]: https://github.com/martsinlabs/ngx-mq/compare/v3.1.0...HEAD
+[unreleased]: https://github.com/martsinlabs/ngx-mq/compare/v22.0.0...HEAD
+[22.0.0]: https://github.com/martsinlabs/ngx-mq/compare/v3.1.0...v22.0.0
 [3.1.0]: https://github.com/martsinlabs/ngx-mq/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/martsinlabs/ngx-mq/releases/tag/v3.0.0
