@@ -10,7 +10,7 @@ Small, reactive, and SSR-safe media queries for Angular. Every breakpoint and me
 [![downloads](https://img.shields.io/npm/dm/ngx-mq.svg?label=downloads)](https://www.npmjs.com/package/ngx-mq)
 [![minzip](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.npmjs.org%2Fngx-mq%2Flatest&query=%24.bundleSize&label=minzip)](https://www.npmjs.com/package/ngx-mq)
 
-**[Documentation](https://martsinlabs.github.io/ngx-mq)** &middot; **[Live demo](https://stackblitz.com/github/martsinlabs/ngx-mq-demo/tree/demo/v3)**
+**[Documentation](https://martsinlabs.github.io/ngx-mq)** &middot; **[Live demo](https://stackblitz.com/github/martsinlabs/ngx-mq-demo/tree/demo/v22)**
 
 ## Install
 
