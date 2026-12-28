@@ -8,7 +8,7 @@
 // Usage (in CI, after `npm run build`):
 //   node scripts/stamp-bundle-size.mjs
 
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,10 +17,12 @@ import { fileURLToPath } from 'node:url';
 const BUNDLE_ENTRY = 'ESM bundle (gzip)';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+// The size-limit binary linked into node_modules, addressed by path rather than through PATH.
+const sizeLimitBinary = join(repoRoot, 'node_modules', '.bin', 'size-limit');
 
 function measureBundleSize(entryName) {
   const measured = JSON.parse(
-    execSync('npx size-limit --json', {
+    execFileSync(sizeLimitBinary, ['--json'], {
       cwd: repoRoot,
       stdio: ['ignore', 'pipe', 'inherit'],
     }).toString()
