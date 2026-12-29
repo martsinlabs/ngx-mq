@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { Component, effect, inject, Injector, runInInjectionContext, signal, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideBreakpoints } from './providers';
@@ -41,6 +41,10 @@ describe('Public API inside effects', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(EffectHostComponent);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it('should keep one retainer per injector across effect re-runs', () => {
