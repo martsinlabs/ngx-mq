@@ -1,6 +1,7 @@
 import { DestroyRef, WritableSignal } from '@angular/core';
 
-export type MqRetainToken = DestroyRef;
+// The host node in a node injector, the injector itself in an environment injector.
+export type MqRetainToken = DestroyRef | Node;
 
 export interface MqHandle {
   mql: MediaQueryList;
