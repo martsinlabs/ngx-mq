@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   runInInjectionContext,
   Component,
@@ -24,6 +24,10 @@ describe('retainUntilDestroy()', () => {
     await TestBed.configureTestingModule({
       imports: [HostComponent],
     }).compileComponents();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it('should call release when destroy is triggered', () => {
