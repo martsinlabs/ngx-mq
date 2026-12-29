@@ -8,6 +8,13 @@ Releases before 3.0.0 are listed on the [tags page](https://github.com/martsinla
 
 ## [Unreleased]
 
+### Fixed
+
+- Query signals created inside an `effect()` in a component keep one retainer across re-runs. The
+  registry now identifies a retainer by the host node in a node injector, where Angular hands out a
+  fresh `DestroyRef` on every injection. In an environment injector the retainer stays the injector
+  itself.
+
 ## [22.0.0] - 2026-12-28
 
 ### Added

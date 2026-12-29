@@ -86,7 +86,7 @@ interface MqHandle {
   mql: MediaQueryList; // the native query
   signal: WritableSignal<boolean>; // current match state
   onChange: (e?: MediaQueryListEvent) => void;
-  retainers: Set<DestroyRef>; // who currently depends on this entry
+  retainers: Set<MqRetainToken>; // who currently depends on this entry
 }
 ```
 
@@ -100,8 +100,11 @@ interface MqHandle {
   detaches the listener and deletes the map entry. Nothing leaks.
 
 `retainUntilDestroy` in `mql-registry.extensions.ts` ties this to Angular. It injects the current
-`DestroyRef`, uses it as the retain token, and registers `release` in `destroyRef.onDestroy(...)`.
-The `DestroyRef` is both the identity of the retainer and the cleanup trigger.
+`DestroyRef` as the cleanup trigger and registers `release` in `destroyRef.onDestroy(...)` the first
+time a context retains a query. The retain token identifies the context. In a node injector it is the
+host node, because Angular hands out a fresh `DestroyRef` on every injection there. In an environment
+injector it is the injector itself, which also serves as its own `DestroyRef`. Signals created inside
+an `effect()` therefore keep one retainer however often the effect re-runs.
 
 ## Server-side rendering
 
