@@ -70,7 +70,7 @@ many components ask for it. The listener goes away once the last reader's `Destr
 `and`, `or`, and `not` combine signals without creating listeners of their own. On the server,
 where `matchMedia` does not exist, every helper returns a static signal instead.
 
-The package weighs 1.84 kB minified and gzipped, measured by `npm run size`, with no RxJS inside.
+The package weighs 1.93 kB minified and gzipped, measured by `npm run size`, with no RxJS inside.
 
 ## API
 
