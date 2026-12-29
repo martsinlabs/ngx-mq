@@ -5,7 +5,7 @@ branch model. Pull requests following it pass CI on the first try.
 
 ## Prerequisites
 
-Node.js 22.22 or later with its bundled npm. Angular 22 requires this version. CI runs on Node 22.
+Node.js 20.19 or later with its bundled npm. Angular 21 supports this range. CI runs on Node 22.
 
 ## Getting started
 
