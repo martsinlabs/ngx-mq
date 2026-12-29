@@ -1,0 +1,31 @@
+# Dependabot keeps main current. The release lines take the same changes by cherry-pick.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    versioning-strategy: increase
+    # Angular, its build tooling, TypeScript, and zone.js move with the lockstep major by hand.
+    ignore:
+      - dependency-name: '@angular/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: ng-packagr
+        update-types: ['version-update:semver-major']
+      - dependency-name: typescript
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
+      - dependency-name: zone.js
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
+    # Minor and patch updates arrive as one weekly pull request. Majors come one at a time.
+    groups:
+      npm-minor-and-patch:
+        update-types: ['minor', 'patch']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ['*']
