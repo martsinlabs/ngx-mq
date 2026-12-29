@@ -41,6 +41,10 @@ export function retain(query: string, token: MqRetainToken, ssrValue: boolean): 
   return handle.signal.asReadonly();
 }
 
+export function isRetained(query: string, token: MqRetainToken): boolean {
+  return getRegistry().get(query)?.retainers.has(token) ?? false;
+}
+
 export function release(query: string, token: MqRetainToken): boolean {
   const registry: MqlRegistry = getRegistry();
 

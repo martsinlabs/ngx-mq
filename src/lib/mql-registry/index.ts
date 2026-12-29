@@ -1,4 +1,4 @@
-export { retain, release } from './mql-registry';
+export { retain, release, isRetained } from './mql-registry';
 
 export { retainUntilDestroy } from './mql-registry.extensions';
 
