@@ -27,6 +27,11 @@ Releases before 3.0.0 are listed on the [tags page](https://github.com/martsinla
 - The `addListener` fallback for browsers without `MediaQueryList.addEventListener`. Every browser
   Angular 22 supports has the standard API.
 
+## [21.0.0] - 2026-12-28
+
+The line for Angular 21. It carries every change listed under 22.0.0, with the peer range `^21.0.0`
+and Node 20.19 or later.
+
 ## [3.1.0] - 2026-06-05
 
 ### Added
@@ -49,5 +54,6 @@ Releases before 3.0.0 are listed on the [tags page](https://github.com/martsinla
 
 [unreleased]: https://github.com/martsinlabs/ngx-mq/compare/v22.0.0...HEAD
 [22.0.0]: https://github.com/martsinlabs/ngx-mq/compare/v3.1.0...v22.0.0
+[21.0.0]: https://github.com/martsinlabs/ngx-mq/compare/v3.1.0...v21.0.0
 [3.1.0]: https://github.com/martsinlabs/ngx-mq/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/martsinlabs/ngx-mq/releases/tag/v3.0.0
