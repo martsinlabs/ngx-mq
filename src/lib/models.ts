@@ -41,9 +41,4 @@ export interface CreateMediaQueryOptions {
  * @category Types
  */
 export type DisplayModeOption =
-  | 'browser'
-  | 'fullscreen'
-  | 'standalone'
-  | 'minimal-ui'
-  | 'window-controls-overlay'
-  | 'picture-in-picture';
+  'browser' | 'fullscreen' | 'standalone' | 'minimal-ui' | 'window-controls-overlay' | 'picture-in-picture';
