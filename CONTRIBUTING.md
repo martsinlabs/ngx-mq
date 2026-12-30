@@ -58,8 +58,8 @@ The internal design (the query registry, lifecycle, and SSR handling) is in
 
 ## Before you open a pull request
 
-CI runs lint, the format check, tests with coverage, the build, and the size check. Run them locally
-to match:
+CI runs lint, the format check, tests with coverage, the build, the size check, and the docs build.
+Run them locally to match:
 
 ```bash
 npm run lint
@@ -67,6 +67,7 @@ npm run format:check
 npm run test:coverage
 npm run build
 npm run size
+npm run docs
 ```
 
 Please also:
