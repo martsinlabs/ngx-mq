@@ -1,5 +1,7 @@
 ---
 // The resizable viewport frame. The browser evaluates real media queries for the frame. The rows show the result.
+import { tokenize } from '../highlight';
+
 const MIN_WIDTH = 320;
 const MAX_WIDTH = 1120;
 const FRAME_HEIGHT = 200;
@@ -72,10 +74,14 @@ const frameSource = `${base}/demo-frame.html`;
       rows.map((row) => (
         <div class="mq-row">
           <dt>
-            <code class="mq-helper">{row.helper}</code>
+            <code class="mq-helper">
+              {tokenize(row.helper, 'call').map((token) => <span class={`tok-${token.kind}`}>{token.text}</span>)}
+            </code>
           </dt>
           <dd class="mq-query-cell">
-            <code class="mq-query">{row.query}</code>
+            <code class="mq-query">
+              {tokenize(row.query, 'query').map((token) => <span class={`tok-${token.kind}`}>{token.text}</span>)}
+            </code>
           </dd>
           <dd class="mq-state">
             <span class="mq-lamp" data-lamp aria-hidden="true" />
@@ -348,6 +354,34 @@ const frameSource = `${base}/demo-frame.html`;
   .mq-query {
     color: var(--sl-color-gray-3);
     overflow-wrap: anywhere;
+  }
+
+  /* Calls in ink, strings in the brand magenta, features and structure in the quiet grays. */
+  .tok-fn {
+    color: var(--sl-color-white);
+    font-weight: 500;
+  }
+
+  .tok-number,
+  .tok-value {
+    color: var(--sl-color-white);
+  }
+
+  .tok-string {
+    color: var(--sl-color-text-accent);
+  }
+
+  .tok-ident {
+    color: var(--sl-color-gray-2);
+  }
+
+  .tok-prop,
+  .tok-keyword {
+    color: var(--sl-color-gray-3);
+  }
+
+  .tok-punct {
+    color: var(--sl-color-gray-4);
   }
 
   .mq-lamp {
