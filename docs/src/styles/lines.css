@@ -1,0 +1,95 @@
+/* Version switcher above the sidebar tree: one bordered row, a flat menu, the current line marked with the brand bar. */
+.line-switch details {
+  position: relative;
+}
+
+.line-switch summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+  background: var(--mq-surface);
+  color: var(--sl-color-white);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.line-switch summary::-webkit-details-marker {
+  display: none;
+}
+
+.line-switch-label {
+  color: var(--sl-color-gray-3);
+}
+
+.line-switch-value {
+  font-weight: 600;
+}
+
+.line-switch-chevron {
+  margin-inline-start: auto;
+  width: 1rem;
+  height: 1rem;
+  color: var(--sl-color-gray-3);
+}
+
+.line-switch-menu {
+  position: absolute;
+  inset: calc(100% + 0.25rem) 0 auto 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+  background: var(--mq-surface);
+}
+
+/* The extra class outranks the theme's own sidebar link rules. */
+.sidebar-content .line-switch-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0;
+  font-size: 0.875rem;
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+}
+
+.line-switch-menu a + a {
+  border-top: 1px solid var(--sl-color-hairline-light);
+}
+
+.sidebar-content .line-switch-menu a:hover {
+  color: var(--sl-color-white);
+  background: transparent;
+}
+
+.sidebar-content .line-switch-menu a[aria-current='true'] {
+  color: var(--sl-color-text-accent);
+  font-weight: 500;
+  box-shadow: inset 0.125rem 0 0 0 var(--brand-solid);
+}
+
+.line-switch-tag {
+  margin-inline-start: auto;
+  font-family: var(--sl-font-mono);
+  font-size: 0.75rem;
+  color: var(--sl-color-gray-3);
+}
+
+/* Line banner: a surface strip under the header in the text color, the link in the accent. */
+.sl-banner {
+  --sl-color-banner-bg: var(--mq-surface);
+  --sl-color-banner-text: var(--sl-color-gray-1);
+  box-shadow: none;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  font-size: 0.875rem;
+}
+
+.sl-banner a {
+  color: var(--sl-color-text-accent);
+}

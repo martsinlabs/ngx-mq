@@ -1,0 +1,72 @@
+---
+// Sidebar override with the version switcher on top and only the active line's tree below.
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import { LINES, groupLabel, lineForPath, pathOnLine } from '../lines';
+
+const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+const active = lineForPath(Astro.url.pathname, siteBase);
+const label = groupLabel(active);
+
+// astro.config.mjs defines one group per line, labeled through the registry. Without a matching
+// group the two drifted apart. The build fails on purpose.
+const { sidebar } = Astro.locals.starlightRoute;
+const activeGroup = sidebar.find((entry) => entry.type === 'group' && entry.label === label);
+if (activeGroup === undefined || activeGroup.type !== 'group') {
+  throw new Error(`Sidebar: no sidebar group labeled "${label}" in astro.config.mjs`);
+}
+Astro.locals.starlightRoute.sidebar = activeGroup.entries;
+
+// Every line, each linking the same page where the line has it. The tag names the npm dist-tag a
+// line installs from. Frozen lines carry none.
+const lines = LINES.map((line) => ({
+  major: line.major,
+  tag: line.tag,
+  href: pathOnLine(Astro.url.pathname, siteBase, line),
+  current: line === active,
+}));
+---
+
+<div class="line-switch">
+  <details>
+    <summary>
+      <span class="line-switch-label">Version</span>
+      <span class="line-switch-value">v{active.major}</span>
+      <svg
+        class="line-switch-chevron"
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 6.25 8 3.5l3 2.75"></path>
+        <path d="M5 9.75 8 12.5l3-2.75"></path>
+      </svg>
+    </summary>
+    <nav class="line-switch-menu" aria-label="Versions">
+      {
+        lines.map((line) => (
+          <a href={line.href} aria-current={line.current ? 'true' : undefined}>
+            <span>v{line.major}</span>
+            {line.tag !== null && <span class="line-switch-tag">{line.tag}</span>}
+          </a>
+        ))
+      }
+    </nav>
+  </details>
+</div>
+
+<Default><slot /></Default>
+
+<script>
+  // Close an open switcher when a click lands outside it.
+  document.querySelectorAll<HTMLDetailsElement>('.line-switch details').forEach((details) => {
+    document.addEventListener('click', (event) => {
+      if (details.open && event.target instanceof Node && !details.contains(event.target)) {
+        details.open = false;
+      }
+    });
+  });
+</script>
