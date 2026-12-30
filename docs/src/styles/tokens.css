@@ -1,0 +1,8 @@
+/* The brand, taken from the logo: its gradient ends and the magenta where they meet, as raw channels for tints. */
+:root {
+  --brand-start: #cd0ff4;
+  --brand-end: #f21111;
+  --brand-gradient: linear-gradient(90deg, var(--brand-start), var(--brand-end));
+  --brand: 228 13 110;
+  --brand-solid: rgb(var(--brand));
+}

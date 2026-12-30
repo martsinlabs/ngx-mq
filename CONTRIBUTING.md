@@ -31,7 +31,7 @@ npm start
 | -------------------- | ------------------------------------------------------------- |
 | `src/lib`            | Library source (public API, providers, tokens, registry)      |
 | `src/index.ts`       | Public entry point. Anything exported here is part of the API |
-| `guides/`            | Markdown guide pages rendered into the docs site              |
+| `docs/`              | The docs site, an Astro Starlight app with the API reference  |
 | `demo/`              | Standalone Angular app for manual testing                     |
 | `scripts/`           | Release tooling run by the publish workflow                   |
 | `.github/workflows/` | CI, the docs site deployment, and publishing to npm           |
@@ -53,7 +53,8 @@ The internal design (the query registry, lifecycle, and SSR handling) is in
 | `npm run format`        | Format with Prettier                             |
 | `npm run format:check`  | Report files Prettier would change               |
 | `npm run size`          | Check the gzipped bundle against the size budget |
-| `npm run docs`          | Generate the API documentation locally           |
+| `npm run docs`          | Build the docs site into `docs/dist`             |
+| `npm run docs:dev`      | Serve the docs site with live reload             |
 
 ## Before you open a pull request
 

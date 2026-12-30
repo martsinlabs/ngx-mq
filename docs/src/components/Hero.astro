@@ -1,0 +1,139 @@
+---
+// The landing hero: headline, lead, the install line, one action, then the live frame.
+import { LinkButton } from '@astrojs/starlight/components';
+import HeroDemo from './HeroDemo.astro';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const withBase = (link: string): string => (link.startsWith('/') ? `${base}${link}` : link);
+const installCommand = 'npm install ngx-mq';
+---
+
+<div class="hero">
+  <div class="copy">
+    <h1 id="_top" data-page-title set:html={title} />
+    {tagline && <p class="tagline" set:html={tagline} />}
+    <div class="row">
+      <div class="install">
+        <code class="mq-tabular"><span class="prompt" aria-hidden="true">$ </span>{installCommand}</code>
+        <button type="button" class="copy-button" data-copy={installCommand} aria-label="Copy the install command">
+          Copy
+        </button>
+      </div>
+      <div class="actions">
+        {
+          actions.map(({ attrs: { class: className, ...attrs } = {}, link, text, variant }) => (
+            <LinkButton href={withBase(link)} {variant} class:list={[className]} {...attrs}>
+              {text}
+            </LinkButton>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <HeroDemo />
+</div>
+
+<script>
+  // Copies the install command and confirms in place for a moment.
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const label = button.textContent;
+
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(button.dataset.copy ?? '');
+      button.textContent = 'Copied';
+      window.setTimeout(() => {
+        button.textContent = label;
+      }, 1500);
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 3rem;
+    padding-block: clamp(1.5rem, 4vw, 3.5rem) 1rem;
+  }
+
+  .copy {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 44rem;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--sl-color-white);
+  }
+
+  .tagline {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+    max-width: 36rem;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+  }
+
+  .install {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.375rem 0.375rem 0.875rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 4px;
+    background: var(--mq-surface);
+  }
+
+  .install code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.875rem;
+    color: var(--sl-color-white);
+  }
+
+  .prompt {
+    color: var(--sl-color-text-accent);
+  }
+
+  .copy-button {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--sl-color-gray-2);
+    background: transparent;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 4px;
+    padding: 0.375rem 0.75rem;
+    cursor: pointer;
+  }
+
+  .copy-button:hover {
+    color: var(--sl-color-white);
+    border-color: var(--sl-color-gray-4);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (pointer: coarse) {
+    .copy-button {
+      min-height: 2.75rem;
+      padding-inline: 0.875rem;
+    }
+  }
+</style>

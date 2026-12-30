@@ -1,0 +1,407 @@
+---
+// The resizable viewport frame. The browser evaluates real media queries for the frame. The rows show the result.
+const MIN_WIDTH = 320;
+const MAX_WIDTH = 1120;
+const FRAME_HEIGHT = 200;
+const INITIAL_WIDTH = 834;
+
+// The breakpoint map behind the width rows, the same one the landing example registers.
+const breakpoints = [
+  { name: 'sm', px: 640 },
+  { name: 'md', px: 768 },
+  { name: 'lg', px: 1024 },
+];
+
+// Each row names a helper call and the query string ngx-mq builds for it with the map above.
+const rows = [
+  { helper: "up('md')", query: '(min-width: 768px)' },
+  { helper: "up('lg')", query: '(min-width: 1024px)' },
+  { helper: "between('sm', 'lg')", query: '(min-width: 640px) and (max-width: 1023.98px)' },
+  { helper: 'hover()', query: '(hover: hover)' },
+  { helper: 'reducedMotion()', query: '(prefers-reduced-motion: reduce)' },
+];
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const frameSource = `${base}/demo-frame.html`;
+---
+
+<figure
+  class="mq-demo"
+  data-mq-demo
+  data-min={MIN_WIDTH}
+  data-max={MAX_WIDTH}
+  data-height={FRAME_HEIGHT}
+  data-initial={INITIAL_WIDTH}>
+  <div class="mq-ruler" data-ruler aria-hidden="true">
+    {
+      breakpoints.map((bp) => (
+        <span class="mq-tick mq-tabular" style={`--at: ${(bp.px / MAX_WIDTH) * 100}%`}>
+          {bp.name}
+          <span class="mq-tick-px"> {bp.px}</span>
+        </span>
+      ))
+    }
+  </div>
+  <div class="mq-stage" data-stage>
+    <div class="mq-frame" data-frame>
+      <iframe
+        class="mq-frame-doc"
+        data-frame-doc
+        src={frameSource}
+        title="Viewport frame"
+        loading="eager"
+        tabindex="-1"
+        aria-hidden="true"></iframe>
+      <output class="mq-readout mq-tabular" data-readout aria-live="off">{INITIAL_WIDTH} px</output>
+      <div
+        class="mq-handle"
+        data-handle
+        role="slider"
+        tabindex="0"
+        aria-label="Frame width"
+        aria-valuemin={MIN_WIDTH}
+        aria-valuemax={MAX_WIDTH}
+        aria-valuenow={INITIAL_WIDTH}
+        aria-valuetext={`${INITIAL_WIDTH} pixels`}>
+        <span class="mq-grip" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+  <dl class="mq-signals" data-signals>
+    {
+      rows.map((row) => (
+        <div class="mq-row">
+          <dt>
+            <code class="mq-helper">{row.helper}</code>
+          </dt>
+          <dd class="mq-query-cell">
+            <code class="mq-query">{row.query}</code>
+          </dd>
+          <dd class="mq-state">
+            <span class="mq-lamp" data-lamp aria-hidden="true" />
+            <span class="mq-value" data-value>
+              pending
+            </span>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  <figcaption>Drag the edge. The browser evaluates each query for the frame itself.</figcaption>
+</figure>
+
+<script>
+  // Keeps the frame, the ruler, and the rows in sync with the chosen width and the frame's own matchMedia results.
+  const demo = document.querySelector<HTMLElement>('[data-mq-demo]');
+
+  if (demo) {
+    const min = Number(demo.dataset.min);
+    const max = Number(demo.dataset.max);
+    const height = Number(demo.dataset.height);
+    const stage = demo.querySelector<HTMLElement>('[data-stage]')!;
+    const ruler = demo.querySelector<HTMLElement>('[data-ruler]')!;
+    const frame = demo.querySelector<HTMLElement>('[data-frame]')!;
+    const doc = demo.querySelector<HTMLIFrameElement>('[data-frame-doc]')!;
+    const readout = demo.querySelector<HTMLElement>('[data-readout]')!;
+    const handle = demo.querySelector<HTMLElement>('[data-handle]')!;
+    const lamps = Array.from(demo.querySelectorAll<HTMLElement>('[data-lamp]'));
+    const values = Array.from(demo.querySelectorAll<HTMLElement>('[data-value]'));
+    const queries = Array.from(demo.querySelectorAll<HTMLElement>('.mq-query')).map((el) => el.textContent ?? '');
+
+    let width = Number(demo.dataset.initial);
+    let scale = 1;
+
+    const clamp = (value: number): number => Math.min(max, Math.max(min, Math.round(value)));
+
+    // Scales the frame down when the page is narrower than the ruler. The frame keeps its true CSS width.
+    function layout(): void {
+      scale = Math.min(1, stage.clientWidth / max);
+      ruler.style.width = `${max * scale}px`;
+      frame.style.width = `${width * scale}px`;
+      frame.style.height = `${height * scale}px`;
+      doc.style.width = `${width}px`;
+      doc.style.height = `${height}px`;
+      doc.style.transform = `scale(${scale})`;
+      readout.textContent = `${width} px`;
+      handle.setAttribute('aria-valuenow', String(width));
+      handle.setAttribute('aria-valuetext', `${width} pixels`);
+    }
+
+    function setWidth(next: number): void {
+      width = clamp(next);
+      layout();
+    }
+
+    function sendQueries(): void {
+      doc.contentWindow?.postMessage({ type: 'mq-queries', queries }, location.origin);
+    }
+
+    window.addEventListener('message', (event: MessageEvent) => {
+      if (event.origin !== location.origin || event.source !== doc.contentWindow) return;
+
+      if (event.data?.type === 'mq-ready') sendQueries();
+
+      if (event.data?.type === 'mq-results') {
+        (event.data.results as boolean[]).forEach((on, index) => {
+          lamps[index]?.setAttribute('data-on', String(on));
+          values[index]!.textContent = String(on);
+        });
+      }
+    });
+
+    doc.addEventListener('load', sendQueries);
+
+    new ResizeObserver(layout).observe(stage);
+
+    // Pointer drag on the handle: the pointer's offset from the frame's left edge is the displayed width.
+    handle.addEventListener('pointerdown', (event: PointerEvent) => {
+      handle.setPointerCapture(event.pointerId);
+      handle.dataset.dragging = 'true';
+    });
+
+    handle.addEventListener('pointermove', (event: PointerEvent) => {
+      if (handle.dataset.dragging !== 'true') return;
+      setWidth((event.clientX - frame.getBoundingClientRect().left) / scale);
+    });
+
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      handle.addEventListener(type, () => {
+        delete handle.dataset.dragging;
+      });
+    }
+
+    // Keyboard: arrows move by 8 px, with Shift by 64 px, Home and End jump to the ends.
+    handle.addEventListener('keydown', (event: KeyboardEvent) => {
+      const step = event.shiftKey ? 64 : 8;
+      const moves: Record<string, number> = {
+        ArrowLeft: width - step,
+        ArrowDown: width - step,
+        ArrowRight: width + step,
+        ArrowUp: width + step,
+        Home: min,
+        End: max,
+      };
+      const next = moves[event.key];
+
+      if (next === undefined) return;
+
+      event.preventDefault();
+      setWidth(next);
+    });
+
+    layout();
+  }
+</script>
+
+<style>
+  .mq-demo {
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  /* Ruler: a hairline with one tick per breakpoint, positioned in frame pixels. */
+  .mq-ruler {
+    position: relative;
+    height: 1.75rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    max-width: 100%;
+  }
+
+  .mq-tick {
+    position: absolute;
+    left: var(--at);
+    bottom: 0;
+    transform: translateX(-100%);
+    padding-right: 0.375rem;
+    padding-bottom: 0.25rem;
+    border-right: 1px solid var(--sl-color-gray-4);
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--sl-color-gray-3);
+    white-space: nowrap;
+  }
+
+  .mq-stage {
+    position: relative;
+    width: 100%;
+  }
+
+  /* The frame: a plain surface the iframe sits on, with the width readout and the drag handle over it. */
+  .mq-frame {
+    position: relative;
+    box-sizing: border-box;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 4px;
+    background: var(--mq-surface);
+    overflow: visible;
+  }
+
+  .mq-frame-doc {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: transparent;
+    transform-origin: top left;
+    pointer-events: none;
+  }
+
+  .mq-readout {
+    position: absolute;
+    top: 0.625rem;
+    left: 0.75rem;
+    font-family: var(--sl-font-mono);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--sl-color-white);
+  }
+
+  .mq-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -0.75rem;
+    width: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: ew-resize;
+    touch-action: none;
+  }
+
+  .mq-grip {
+    width: 0.375rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: var(--sl-color-gray-4);
+    border: 1px solid var(--sl-color-bg);
+  }
+
+  .mq-handle:hover .mq-grip,
+  .mq-handle[data-dragging] .mq-grip,
+  .mq-handle:focus-visible .mq-grip {
+    background: var(--brand-solid);
+  }
+
+  .mq-handle:focus-visible {
+    outline: none;
+  }
+
+  .mq-handle:focus-visible .mq-grip {
+    box-shadow: 0 0 0 3px rgb(var(--brand) / 0.35);
+  }
+
+  /* Rows: one line each, helper call on the left, the query it builds in the middle, the lamp and value on the right. */
+  .mq-signals {
+    display: grid;
+    margin: 0.25rem 0 0;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  .mq-row {
+    display: grid;
+    grid-template-columns: minmax(12rem, 16rem) 1fr auto;
+    grid-template-areas: 'helper query state';
+    align-items: center;
+    column-gap: 1.5rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--sl-color-hairline-light);
+  }
+
+  .mq-row dt,
+  .mq-row dd {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .mq-row dt {
+    grid-area: helper;
+  }
+
+  .mq-query-cell {
+    grid-area: query;
+  }
+
+  .mq-state {
+    grid-area: state;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: end;
+  }
+
+  .mq-row code,
+  .mq-value {
+    font-family: var(--sl-font-mono);
+    font-size: 0.875rem;
+  }
+
+  .mq-helper {
+    color: var(--sl-color-white);
+  }
+
+  .mq-query {
+    color: var(--sl-color-gray-3);
+    overflow-wrap: anywhere;
+  }
+
+  .mq-lamp {
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    border: 1px solid var(--mq-lamp-off);
+    background: transparent;
+    transition:
+      background-color 120ms linear,
+      box-shadow 120ms linear;
+  }
+
+  .mq-lamp[data-on='true'] {
+    background: var(--brand-solid);
+    border-color: var(--brand-solid);
+    box-shadow: 0 0 0 3px rgb(var(--brand) / 0.22);
+  }
+
+  .mq-value {
+    min-width: 3rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .mq-lamp[data-on='true'] + .mq-value {
+    color: var(--sl-color-white);
+  }
+
+  figcaption {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+
+  /* On a narrow page the query moves under the helper and the ruler ticks drop their numbers. */
+  @container (max-width: 40rem) {
+    .mq-row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        'helper state'
+        'query state';
+      row-gap: 0.25rem;
+    }
+
+    .mq-tick-px {
+      display: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .mq-handle {
+      width: 2.75rem;
+      right: -1.375rem;
+    }
+  }
+</style>

@@ -2,8 +2,12 @@
 /node_modules
 /dist
 /coverage
-/typedoc-docs
 /.angular
 demo/dist
 demo/node_modules
 demo/.angular
+docs/dist
+docs/.astro
+docs/node_modules
+docs/src/content/docs/api
+docs/src/content/docs/changelog.md

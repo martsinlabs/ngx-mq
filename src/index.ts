@@ -1,9 +1,5 @@
 /**
  * @packageDocumentation
- *
- * @document ../guides/getting-started.md
- * @document ../guides/ssr.md
- * @document ../guides/recipes.md
  */
 
 export * from './lib/api';

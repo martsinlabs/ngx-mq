@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Viewport frame</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      // Evaluates the media queries the parent sends against this frame's own viewport and reports every change.
+      (function () {
+        var lists = [];
+        var scheduled = false;
+
+        function report() {
+          scheduled = false;
+          parent.postMessage(
+            {
+              type: 'mq-results',
+              results: lists.map(function (l) {
+                return l.matches;
+              }),
+            },
+            location.origin
+          );
+        }
+
+        function schedule() {
+          if (scheduled) return;
+          scheduled = true;
+          requestAnimationFrame(report);
+        }
+
+        addEventListener('message', function (event) {
+          if (event.origin !== location.origin || !event.data || event.data.type !== 'mq-queries') return;
+          lists.forEach(function (l) {
+            l.removeEventListener('change', schedule);
+          });
+          lists = event.data.queries.map(function (q) {
+            var l = matchMedia(q);
+            l.addEventListener('change', schedule);
+            return l;
+          });
+          report();
+        });
+
+        // The frame stays transparent only while its color scheme matches the page's. The observer keeps the two in step.
+        var pageRoot = parent.document.documentElement;
+
+        function followPageScheme() {
+          document.documentElement.style.colorScheme = pageRoot.dataset.theme || 'light';
+        }
+
+        new MutationObserver(followPageScheme).observe(pageRoot, { attributes: true, attributeFilter: ['data-theme'] });
+        followPageScheme();
+
+        parent.postMessage({ type: 'mq-ready' }, location.origin);
+      })();
+    </script>
+  </body>
+</html>
