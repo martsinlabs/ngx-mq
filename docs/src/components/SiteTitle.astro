@@ -1,0 +1,24 @@
+---
+// The brand wordmark: the horizontal logo inlined so its gradients render in every browser.
+import Logo from '../../../assets/ngx-mq-horizontal.svg';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title" aria-label={siteTitle}>
+  <Logo width="90" height="34" aria-hidden="true" />
+</a>
+
+<style>
+  .site-title {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  .site-title :global(svg) {
+    width: auto;
+    height: 2.125rem;
+  }
+</style>

@@ -1,9 +1,7 @@
 ---
-title: SSR
-category: Guides
+title: Server-side rendering
+description: What every signal reports on the server and how to choose the value.
 ---
-
-# Server-side rendering
 
 The server has no `matchMedia`. Queries there have no result to report. During server rendering
 every helper returns a static value. Once the application hydrates in the browser, the signal
@@ -11,11 +9,11 @@ switches to the live query.
 
 ## Set the application-wide value
 
-{@link provideSsrValue} chooses what every signal reports on the server. The default is `false`.
+`provideSsrValue` chooses what every signal reports on the server. The default is `false`.
 
-```ts
-import { provideSsrValue, provideTailwindBreakpoints } from 'ngx-mq';
+```ts title="app.config.ts"
 import { provideClientHydration } from '@angular/platform-browser';
+import { provideSsrValue, provideTailwindBreakpoints } from 'ngx-mq';
 
 export const appConfig = {
   providers: [provideClientHydration(), provideTailwindBreakpoints(), provideSsrValue(false)],

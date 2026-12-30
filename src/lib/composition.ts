@@ -27,7 +27,7 @@ function describe(condition: Signal<boolean>): string {
  * ```
  *
  * @see {@link or} and {@link not}.
- * @category Combining Signals
+ * @category Combining signals
  */
 export function and(...conditions: Signal<boolean>[]): Signal<boolean> {
   const result: Signal<boolean> = computed(() => conditions.every((condition: Signal<boolean>) => condition()));
@@ -53,7 +53,7 @@ export function and(...conditions: Signal<boolean>[]): Signal<boolean> {
  * ```
  *
  * @see {@link and} and {@link not}.
- * @category Combining Signals
+ * @category Combining signals
  */
 export function or(...conditions: Signal<boolean>[]): Signal<boolean> {
   const result: Signal<boolean> = computed(() => conditions.some((condition: Signal<boolean>) => condition()));
@@ -78,7 +78,7 @@ export function or(...conditions: Signal<boolean>[]): Signal<boolean> {
  * ```
  *
  * @see {@link and} and {@link or}.
- * @category Combining Signals
+ * @category Combining signals
  */
 export function not(condition: Signal<boolean>): Signal<boolean> {
   const result: Signal<boolean> = computed(() => !condition());

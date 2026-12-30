@@ -124,7 +124,7 @@ export function between(minBp: string, maxBp: string, options?: CreateMediaQuery
  * ```
  *
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/orientation | MDN: orientation}
- * @category Media Features
+ * @category Media features
  */
 export function orientation(value: 'portrait' | 'landscape', options?: CreateMediaQueryOptions): Signal<boolean> {
   isDevMode() && assertInInjectionContext(orientation);
@@ -153,7 +153,7 @@ export function orientation(value: 'portrait' | 'landscape', options?: CreateMed
  * ```
  *
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme | MDN: prefers-color-scheme}
- * @category Media Features
+ * @category Media features
  */
 export function colorScheme(value: 'light' | 'dark', options?: CreateMediaQueryOptions): Signal<boolean> {
   isDevMode() && assertInInjectionContext(colorScheme);
@@ -183,7 +183,7 @@ export function colorScheme(value: 'light' | 'dark', options?: CreateMediaQueryO
  * ```
  *
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/display-mode | MDN: display-mode}
- * @category Media Features
+ * @category Media features
  */
 export function displayMode(value: DisplayModeOption, options?: CreateMediaQueryOptions): Signal<boolean> {
   isDevMode() && assertInInjectionContext(displayMode);
@@ -212,7 +212,7 @@ export function displayMode(value: DisplayModeOption, options?: CreateMediaQuery
  * ```
  *
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion | MDN: prefers-reduced-motion}
- * @category Media Features
+ * @category Media features
  */
 export function reducedMotion(options?: CreateMediaQueryOptions): Signal<boolean> {
   isDevMode() && assertInInjectionContext(reducedMotion);
@@ -241,7 +241,7 @@ export function reducedMotion(options?: CreateMediaQueryOptions): Signal<boolean
  * ```
  *
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast | MDN: prefers-contrast}
- * @category Media Features
+ * @category Media features
  */
 export function prefersContrast(
   value: 'more' | 'less' | 'no-preference' | 'custom',
@@ -274,7 +274,7 @@ export function prefersContrast(
  * ```
  *
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors | MDN: forced-colors}
- * @category Media Features
+ * @category Media features
  */
 export function forcedColors(value: 'active' | 'none', options?: CreateMediaQueryOptions): Signal<boolean> {
   isDevMode() && assertInInjectionContext(forcedColors);
@@ -303,7 +303,7 @@ export function forcedColors(value: 'active' | 'none', options?: CreateMediaQuer
  *
  * @see {@link anyHover} to test **any** available input device.
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover | MDN: hover}
- * @category Media Features
+ * @category Media features
  */
 export function hover(options?: CreateMediaQueryOptions): Signal<boolean> {
   isDevMode() && assertInInjectionContext(hover);
@@ -332,7 +332,7 @@ export function hover(options?: CreateMediaQueryOptions): Signal<boolean> {
  *
  * @see {@link hover} to test only the primary input device.
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/any-hover | MDN: any-hover}
- * @category Media Features
+ * @category Media features
  */
 export function anyHover(options?: CreateMediaQueryOptions): Signal<boolean> {
   isDevMode() && assertInInjectionContext(anyHover);
@@ -362,7 +362,7 @@ export function anyHover(options?: CreateMediaQueryOptions): Signal<boolean> {
  *
  * @see {@link anyPointer} to test **any** available input device.
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer | MDN: pointer}
- * @category Media Features
+ * @category Media features
  */
 export function pointer(value: 'fine' | 'coarse' | 'none', options?: CreateMediaQueryOptions): Signal<boolean> {
   isDevMode() && assertInInjectionContext(pointer);
@@ -392,7 +392,7 @@ export function pointer(value: 'fine' | 'coarse' | 'none', options?: CreateMedia
  *
  * @see {@link pointer} to test only the primary input device.
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/any-pointer | MDN: any-pointer}
- * @category Media Features
+ * @category Media features
  */
 export function anyPointer(value: 'fine' | 'coarse' | 'none', options?: CreateMediaQueryOptions): Signal<boolean> {
   isDevMode() && assertInInjectionContext(anyPointer);
@@ -421,7 +421,7 @@ export function anyPointer(value: 'fine' | 'coarse' | 'none', options?: CreateMe
  * ```
  *
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/@media/color-gamut | MDN: color-gamut}
- * @category Media Features
+ * @category Media features
  */
 export function colorGamut(value: 'srgb' | 'p3' | 'rec2020', options?: CreateMediaQueryOptions): Signal<boolean> {
   isDevMode() && assertInInjectionContext(colorGamut);
@@ -453,7 +453,7 @@ export function colorGamut(value: 'srgb' | 'p3' | 'rec2020', options?: CreateMed
  * ```
  *
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries | MDN: CSS media queries}
- * @category Custom Queries
+ * @category Custom queries
  */
 export function matchMediaSignal(query: string, options?: CreateMediaQueryOptions): Signal<boolean> {
   isDevMode() && assertInInjectionContext(matchMediaSignal);

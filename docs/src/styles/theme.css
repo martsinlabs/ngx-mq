@@ -1,0 +1,345 @@
+/* ngx-mq docs theme: ink canvas, the brand magenta as the one accent, IBM Plex Sans for prose and IBM Plex Mono for every measurement. */
+
+/* Fonts */
+:root {
+  --sl-font: 'IBM Plex Sans', system-ui, sans-serif;
+  --sl-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  accent-color: var(--sl-color-accent);
+}
+
+/* Type scale, sized for reference reading rather than for a marketing page. */
+:root {
+  --sl-text-h1: 2rem;
+  --sl-text-h2: 1.375rem;
+  --sl-text-h3: 1.125rem;
+  --sl-text-h4: 1rem;
+  --sl-line-height: 1.65;
+  --sl-content-width: 46rem;
+}
+
+/* Dark palette: soft violet-tinted ink under light gray text, the brand magenta reserved for what is true, active, or a link. */
+:root {
+  --sl-color-accent-low: #3d0a22;
+  --sl-color-accent: #e40d6e;
+  --sl-color-accent-high: #ffc2dd;
+  --sl-color-white: #e9e8ed;
+  --sl-color-gray-1: #d7d6dc;
+  --sl-color-gray-2: #bdbcc4;
+  --sl-color-gray-3: #9d9ca6;
+  --sl-color-gray-4: #6b6a76;
+  --sl-color-gray-5: #3c3b45;
+  --sl-color-gray-6: #24232b;
+  --sl-color-black: #17161d;
+  --sl-color-bg: #17161d;
+  --sl-color-bg-nav: #17161d;
+  --sl-color-bg-sidebar: #17161d;
+  --sl-color-bg-inline-code: #2a2932;
+  --sl-color-text: var(--sl-color-gray-1);
+  --sl-color-text-accent: #ff5fae;
+  --sl-color-hairline: #34333d;
+  --sl-color-hairline-light: #2c2b34;
+  --sl-color-hairline-shade: #34333d;
+  --mq-surface: #1e1d25;
+  --mq-lamp-off: #3c3b45;
+  color-scheme: dark;
+}
+
+/* Light palette: near-white paper, a deeper magenta for text so links keep 5.2:1. */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ffe3ef;
+  --sl-color-accent: #e40d6e;
+  --sl-color-accent-high: #6b0532;
+  --sl-color-white: #1b1a1f;
+  --sl-color-gray-1: #26252b;
+  --sl-color-gray-2: #3f3e47;
+  --sl-color-gray-3: #5f5e69;
+  --sl-color-gray-4: #9a99a6;
+  --sl-color-gray-5: #d8d7de;
+  --sl-color-gray-6: #ecebf0;
+  --sl-color-gray-7: #f7f6f9;
+  --sl-color-black: #ffffff;
+  --sl-color-bg: #fbfbfc;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #fbfbfc;
+  --sl-color-bg-inline-code: #ecebf0;
+  --sl-color-text: var(--sl-color-gray-1);
+  --sl-color-text-accent: #c90a61;
+  --sl-color-hairline: #dddce3;
+  --sl-color-hairline-light: #e8e7ed;
+  --sl-color-hairline-shade: #dddce3;
+  --mq-surface: #ffffff;
+  --mq-lamp-off: #d8d7de;
+  color-scheme: light;
+}
+
+/* Code renders every glyph as typed: ligatures would fuse !== and =>. */
+code,
+pre,
+kbd,
+samp {
+  font-variant-ligatures: none;
+  font-feature-settings: 'calt' 0;
+}
+
+/* Tabular figures wherever a number sits next to another number. */
+code,
+table,
+.mq-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring: brand magenta, offset, the same everywhere. */
+:focus-visible {
+  outline: 2px solid var(--brand-solid);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: rgb(var(--brand) / 0.35);
+}
+
+/* Header: flat canvas over one hairline. The element name keeps the rule off Starlight's inner div, which carries the same class. */
+header.header {
+  background-color: var(--sl-color-bg-nav);
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+/* Search: quiet bordered control. */
+site-search button[data-open-modal] {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+  background: var(--mq-surface);
+  color: var(--sl-color-gray-3);
+  font-size: 0.875rem;
+}
+
+site-search button[data-open-modal] kbd {
+  background: transparent;
+  border: 1px solid var(--sl-color-hairline);
+  font-family: var(--sl-font-mono);
+}
+
+/* Theme select: borderless, inherits the header color. */
+starlight-theme-select select {
+  font-size: 0.875rem;
+}
+
+/* Sidebar: flat, hairline edge, strong group labels, one brand bar on the current page. */
+.sidebar-pane {
+  background-color: var(--sl-color-bg-sidebar);
+  border-inline-end: 1px solid var(--sl-color-hairline);
+}
+
+.sidebar-content .group-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+.sidebar-content summary {
+  padding-block: 0.4rem;
+}
+
+.sidebar-content a {
+  border-radius: 0;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--sl-color-gray-2);
+}
+
+.sidebar-content a:hover {
+  color: var(--sl-color-white);
+  background: transparent;
+}
+
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+  background: transparent;
+  color: var(--sl-color-text-accent);
+  font-weight: 500;
+  box-shadow: inset 0.125rem 0 0 0 var(--brand-solid);
+}
+
+.sidebar-content ul ul li {
+  border-inline-start-color: var(--sl-color-hairline);
+}
+
+/* Table of contents: small label, quiet links, brand magenta on the current heading. */
+.right-sidebar {
+  border-inline-start: 1px solid var(--sl-color-hairline);
+}
+
+starlight-toc nav h2 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+starlight-toc nav a {
+  font-size: 0.85rem;
+  color: var(--sl-color-gray-3);
+}
+
+starlight-toc nav a[aria-current='true'] {
+  color: var(--sl-color-text-accent);
+}
+
+/* Content headings: tighter tracking, editorial weight. */
+.sl-markdown-content :is(h1, h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--sl-color-white);
+}
+
+.sl-markdown-content h2 {
+  padding-top: 0.5rem;
+}
+
+/* Links: accent text with a hairline underline. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--sl-color-text-accent);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--brand) / 0.45);
+  text-underline-offset: 0.2em;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  text-decoration-color: currentColor;
+}
+
+/* Inline code: a quiet tint in Plex Mono, no border. */
+.sl-markdown-content code:not(:where(.expressive-code *)) {
+  font-size: 0.875em;
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  background: var(--sl-color-bg-inline-code);
+  color: var(--sl-color-white);
+}
+
+/* Tables: strong column labels, hairline rows, no stripes. */
+.sl-markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sl-markdown-content th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+  text-align: start;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  padding: 0.5rem 0.75rem;
+}
+
+.sl-markdown-content td {
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+  padding: 0.55rem 0.75rem;
+  vertical-align: top;
+}
+
+.sl-markdown-content tr:nth-child(2n) {
+  background: transparent;
+}
+
+/* Asides: surface panel, square corners, the type color only on the left edge. */
+.starlight-aside {
+  border-radius: 4px;
+  border: 1px solid var(--sl-color-hairline);
+  border-inline-start: 2px solid var(--sl-color-asides-border);
+  background: var(--mq-surface);
+}
+
+.starlight-aside__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Steps: numerals in a hairline ring. */
+.sl-steps > li::before {
+  font-weight: 600;
+  background: var(--mq-surface);
+  box-shadow: inset 0 0 0 1px var(--sl-color-hairline);
+  color: var(--sl-color-white);
+}
+
+/* Pagination: hairline cards, no shadow. */
+.pagination-links a {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.pagination-links a:hover {
+  border-color: var(--sl-color-gray-4);
+}
+
+.pagination-links a .link-title {
+  color: var(--sl-color-white);
+}
+
+/* Hero buttons: square corners, sans labels, 44 px tall with wider sides than top and bottom. */
+.sl-link-button {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.375rem;
+  border-radius: 4px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.sl-link-button.primary {
+  background: var(--brand-solid);
+  border-color: var(--brand-solid);
+  color: #ffffff;
+}
+
+.sl-link-button.minimal {
+  border: 1px solid var(--sl-color-hairline);
+  color: var(--sl-color-white);
+}
+
+/* Landing page: wider column for the demo, the hero carries its own layout. */
+[data-has-hero] {
+  --sl-content-width: 68rem;
+}
+
+/* Landing close: one hairline, a heading, a sentence, the actions. */
+.landing-next {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+
+.landing-next > h2 {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.landing-next > p {
+  max-width: 44rem;
+}
+
+.landing-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Scrollbars: thin and quiet. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sl-color-gray-5) transparent;
+}
+
+/* Motion: state changes switch without animation when the reader asked for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

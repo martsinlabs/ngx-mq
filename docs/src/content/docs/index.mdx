@@ -1,0 +1,81 @@
+---
+title: ngx-mq
+description: Media queries as Angular signals. One shared listener per query, released with the component.
+template: splash
+hero:
+  title: Media queries as Angular signals.
+  tagline: Every breakpoint and media feature is a boolean signal backed by one shared matchMedia listener per query, released when its last reader goes away. 1.93 kB gzipped, no RxJS.
+  actions:
+    - text: Get started
+      link: /get-started/
+      variant: primary
+---
+
+import { LinkButton, Steps } from '@astrojs/starlight/components';
+
+## From install to the first signal
+
+<Steps>
+
+1. Install the line for your Angular major. The major version of ngx-mq follows Angular's.
+
+   ```sh
+   npm install ngx-mq
+   ```
+
+2. Register the breakpoints once, at bootstrap. Presets exist for Tailwind CSS, Bootstrap, and Angular Material.
+
+   ```ts title="app.config.ts"
+   import { type ApplicationConfig } from '@angular/core';
+   import { provideBreakpoints } from 'ngx-mq';
+
+   export const appConfig: ApplicationConfig = {
+     providers: [provideBreakpoints({ sm: 640, md: 768, lg: 1024 })],
+   };
+   ```
+
+3. Read a signal from any injection context. The template reacts to it like to any other signal.
+
+   ```ts title="shell.ts"
+   import { Component } from '@angular/core';
+   import { and, down, hover, up } from 'ngx-mq';
+
+   @Component({
+     selector: 'app-shell',
+     template: `
+       @if (isDesktop()) {
+         <app-sidebar />
+       } @else {
+         <app-bottom-nav />
+       }
+     `,
+   })
+   export class Shell {
+     readonly isDesktop = up('lg');
+     readonly isMobile = down('md');
+     readonly showsHoverMenus = and(up('lg'), hover());
+   }
+   ```
+
+</Steps>
+
+<section class="landing-next">
+
+## Next steps
+
+The guides cover the breakpoint map, every media feature helper, composition, and server-side
+rendering. The API reference lists every helper, provider, and token with the query it builds.
+
+<div class="landing-next-actions not-content">
+  <LinkButton href="./guides/breakpoints/" variant="primary">
+    Read the guides
+  </LinkButton>
+  <LinkButton href="./api/" variant="minimal">
+    API reference
+  </LinkButton>
+  <LinkButton href="https://github.com/martsinlabs/ngx-mq" variant="minimal" icon="github">
+    GitHub
+  </LinkButton>
+</div>
+
+</section>

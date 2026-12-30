@@ -1,18 +1,16 @@
 ---
 title: Recipes
-category: Guides
+description: Patterns built from the ngx-mq helpers.
 ---
 
-# Recipes
-
-Patterns built from the `ngx-mq` helpers.
+Patterns built from the ngx-mq helpers. [Combining signals](../composition/) covers `and`, `or`,
+and `not`.
 
 ## Reusable viewport helpers
 
 Wrap the breakpoint helpers into named functions shared across components.
 
-```ts
-// viewport.ts
+```ts title="viewport.ts"
 import { Signal } from '@angular/core';
 import { up, down, between } from 'ngx-mq';
 
@@ -21,27 +19,10 @@ export const isTablet = (): Signal<boolean> => between('md', 'lg');
 export const isDesktop = (): Signal<boolean> => up('lg');
 ```
 
-```ts
+```ts title="header.component.ts"
 export class HeaderComponent {
   readonly mobile = isMobile();
 }
-```
-
-## Compose conditions
-
-{@link and}, {@link or}, and {@link not} combine any boolean signals.
-
-```ts
-import { and, or, not, up, down, hover, orientation, reducedMotion } from 'ngx-mq';
-
-// Large screen in landscape with a hover-capable pointer
-readonly isLandscapeDesktop = and(up('lg'), orientation('landscape'), hover());
-
-// Small screen or a reduced-motion preference
-readonly prefersSimpleUi = or(down('md'), reducedMotion());
-
-// Touch-like devices, since hover() has no inverse helper
-readonly isTouchLike = not(hover());
 ```
 
 ## Dark mode
@@ -83,7 +64,7 @@ export class AnimationService {
 
 ## Any other media feature
 
-{@link matchMediaSignal} takes a raw CSS media query for features without a dedicated helper.
+`matchMediaSignal` takes a raw CSS media query for features without a dedicated helper.
 
 ```ts
 import { matchMediaSignal } from 'ngx-mq';
