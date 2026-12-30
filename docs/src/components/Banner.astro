@@ -1,0 +1,15 @@
+---
+// Banner override: every page outside the latest line names the line it documents.
+import Default from '@astrojs/starlight/components/Banner.astro';
+import { LATEST, lineForPath } from '../lines';
+
+const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+const line = lineForPath(Astro.url.pathname, siteBase);
+if (line !== LATEST) {
+  Astro.locals.starlightRoute.entry.data.banner = {
+    content: `Docs for ngx-mq ${line.major}, the line for Angular ${line.angular}. The latest line is <a href="${siteBase}/${LATEST.home}/">ngx-mq ${LATEST.major}</a>.`,
+  };
+}
+---
+
+<Default><slot /></Default>

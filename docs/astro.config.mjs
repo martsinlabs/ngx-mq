@@ -2,13 +2,7 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import starlightTypeDoc from 'starlight-typedoc';
-
-/**
- * Sidebar entries for the generated API pages, grouped the way the library groups its helpers.
- * @param {string} kind
- * @param {string[]} names
- */
-const api = (kind, names) => names.map(name => ({ label: name, slug: `api/${kind}/${name.toLowerCase()}` }));
+import { LINES, groupLabel } from './src/lines';
 
 export default defineConfig({
   site: 'https://martsinlabs.github.io',
@@ -34,6 +28,7 @@ export default defineConfig({
         '@fontsource/ibm-plex-mono/500.css',
         './src/styles/tokens.css',
         './src/styles/theme.css',
+        './src/styles/lines.css',
       ],
       head: [
         // Browser chrome color per scheme. The values mirror the canvas backgrounds.
@@ -41,9 +36,13 @@ export default defineConfig({
         { tag: 'meta', attrs: { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#fbfbfc' } },
       ],
       components: {
+        Banner: './src/components/Banner.astro',
         Hero: './src/components/Hero.astro',
+        Sidebar: './src/components/Sidebar.astro',
         SiteTitle: './src/components/SiteTitle.astro',
       },
+      // Previous and next links stay inside a line.
+      routeMiddleware: './src/route-data.ts',
       plugins: [
         starlightTypeDoc({
           entryPoints: ['../src/index.ts'],
@@ -78,68 +77,8 @@ export default defineConfig({
           },
         }),
       ],
-      sidebar: [
-        { label: 'Get started', slug: 'get-started' },
-        {
-          label: 'Guides',
-          items: [
-            { label: 'Breakpoints', slug: 'guides/breakpoints' },
-            { label: 'Media features', slug: 'guides/media-features' },
-            { label: 'Combining signals', slug: 'guides/composition' },
-            { label: 'Server-side rendering', slug: 'guides/ssr' },
-            { label: 'Recipes', slug: 'guides/recipes' },
-            { label: 'Angular versions', slug: 'guides/angular-versions' },
-          ],
-        },
-        {
-          label: 'API reference',
-          items: [
-            { label: 'Overview', slug: 'api' },
-            { label: 'Breakpoints', items: api('functions', ['up', 'down', 'between']) },
-            {
-              label: 'Media features',
-              items: api('functions', [
-                'orientation',
-                'colorScheme',
-                'displayMode',
-                'reducedMotion',
-                'prefersContrast',
-                'forcedColors',
-                'hover',
-                'anyHover',
-                'pointer',
-                'anyPointer',
-                'colorGamut',
-              ]),
-            },
-            { label: 'Custom queries', items: api('functions', ['matchMediaSignal']) },
-            { label: 'Combining signals', items: api('functions', ['and', 'or', 'not']) },
-            {
-              label: 'Providers',
-              items: api('functions', [
-                'provideBreakpoints',
-                'provideTailwindBreakpoints',
-                'provideBootstrapBreakpoints',
-                'provideMaterialBreakpoints',
-                'provideBreakpointEpsilon',
-                'provideSsrValue',
-              ]),
-            },
-            {
-              label: 'Types',
-              items: [
-                ...api('type-aliases', ['MqBreakpoints', 'DisplayModeOption']),
-                ...api('interfaces', ['CreateMediaQueryOptions']),
-              ],
-            },
-            {
-              label: 'Injection tokens',
-              items: api('variables', ['MQ_BREAKPOINTS', 'MQ_BREAKPOINT_EPSILON', 'NGX_MQ_SSR_VALUE']),
-            },
-          ],
-        },
-        { label: 'Changelog', slug: 'changelog' },
-      ],
+      // One group per line, labeled through the registry. The Sidebar override shows the active one.
+      sidebar: LINES.map(line => ({ label: groupLabel(line), items: line.sidebar })),
     }),
   ],
 });

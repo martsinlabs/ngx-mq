@@ -1,0 +1,37 @@
+---
+title: Media features
+description: One helper per media feature.
+---
+
+Every media feature helper returns a `Signal<boolean>` for one CSS media feature. Call it inside an
+injection context, as with the breakpoint helpers.
+
+| Helper                                     | Query                              |
+| ------------------------------------------ | ---------------------------------- |
+| `orientation('portrait' \| 'landscape')`   | `(orientation: ...)`               |
+| `colorScheme('light' \| 'dark')`           | `(prefers-color-scheme: ...)`      |
+| `displayMode('standalone' \| ...)`         | `(display-mode: ...)`              |
+| `reducedMotion()`                          | `(prefers-reduced-motion: reduce)` |
+| `hover()`                                  | `(hover: hover)`                   |
+| `anyHover()`                               | `(any-hover: hover)`               |
+| `pointer('fine' \| 'coarse' \| 'none')`    | `(pointer: ...)`                   |
+| `anyPointer('fine' \| 'coarse' \| 'none')` | `(any-pointer: ...)`               |
+| `colorGamut('srgb' \| 'p3' \| 'rec2020')`  | `(color-gamut: ...)`               |
+
+`displayMode` accepts `browser`, `fullscreen`, `standalone`, `minimal-ui`, `window-controls-overlay`,
+and `picture-in-picture`.
+
+```ts
+import { Component } from '@angular/core';
+import { colorScheme, hover, reducedMotion } from 'ngx-mq';
+
+@Component({/* ... */})
+export class Shell {
+  readonly prefersDark = colorScheme('dark');
+  readonly canHover = hover();
+  readonly reduceMotion = reducedMotion();
+}
+```
+
+Every helper takes an options object as its last argument. [Types](../types/) describes it.
+[Custom queries](../custom-queries/) covers every media feature without a helper of its own.

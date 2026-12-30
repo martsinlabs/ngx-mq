@@ -6,13 +6,16 @@ description: Which ngx-mq line runs on which Angular major and how the lines mov
 The major version of ngx-mq follows Angular's. Minor and patch versions within a line carry the
 package's own changes.
 
-| Angular  | Package     | npm tag   | Node             |
-| -------- | ----------- | --------- | ---------------- |
-| 22       | `ngx-mq@22` | `latest`  | 22.22.3 or later |
-| 21       | `ngx-mq@21` | `v21-lts` | 20.19 or later   |
-| 20       | `ngx-mq@3`  |           |                  |
-| 19       | `ngx-mq@2`  |           |                  |
-| 16 to 18 | `ngx-mq@1`  |           |                  |
+| Angular  | Package     | npm tag   | Node             | Docs                      |
+| -------- | ----------- | --------- | ---------------- | ------------------------- |
+| 22       | `ngx-mq@22` | `latest`  | 22.22.3 or later | [v22](../../get-started/) |
+| 21       | `ngx-mq@21` | `v21-lts` | 20.19 or later   | [v21](../../v21/)         |
+| 20       | `ngx-mq@3`  |           |                  | [v3](../../v3/)           |
+| 19       | `ngx-mq@2`  |           |                  | [v2](../../v2/)           |
+| 16 to 18 | `ngx-mq@1`  |           |                  | [v1](../../v1/)           |
+
+Every line has its own docs tree on this site. The version switcher above the sidebar moves between
+them. The 21 and 22 lines share one API. The 3, 2, and 1 lines are frozen at their last release.
 
 `npm install ngx-mq` resolves to `latest`, the line for the newest Angular. Pin any other line with
 its major.
@@ -24,8 +27,6 @@ npm install ngx-mq@21
 ## What changed in 22
 
 - `forcedColors()` joined the media feature helpers.
-- `print()` was removed. Browsers fire the `print` media query inconsistently. The window's
-  `beforeprint` and `afterprint` events report printing reliably.
 - The `addListener` fallback for browsers without `MediaQueryList.addEventListener` was removed.
   Every browser Angular 22 supports has the standard API.
 
