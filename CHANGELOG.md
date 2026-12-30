@@ -37,8 +37,6 @@ Releases before 3.0.0 are listed on the [tags page](https://github.com/martsinla
 
 ### Removed
 
-- **BREAKING:** `print()`. Browsers fire the `print` media query inconsistently. The window's
-  `beforeprint` and `afterprint` events report printing reliably.
 - The `addListener` fallback for browsers without `MediaQueryList.addEventListener`. Every browser
   Angular 22 supports has the standard API.
 
