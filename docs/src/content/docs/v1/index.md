@@ -59,8 +59,7 @@ export class AppComponent {
 
 Each helper returns a `Signal<boolean>`. It updates as the viewport changes. One `matchMedia` listener
 serves every caller of the same query and goes away when the owning context is destroyed. The
-[live demo](https://stackblitz.com/github/martsinlabs/ngx-mq-demo/tree/demo/v1) runs this line on
-StackBlitz.
+[live demo](https://martsinlabs.github.io/ngx-mq-demo/v1/) runs this line.
 
 ## Pages
 
