@@ -1,5 +1,9 @@
-/node_modules
+node_modules
 /dist
 /coverage
 /typedoc-docs
+/docs/dist
+/docs/.astro
+/docs/src/content/docs/api
+/docs/src/content/docs/changelog.md
 .idea
