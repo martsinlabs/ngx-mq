@@ -8,9 +8,19 @@ Releases before 3.0.0 are listed on the [tags page](https://github.com/martsinla
 
 ## [Unreleased]
 
+## [22.0.2] - 2026-12-31
+
 ### Changed
 
+- The README leads with the playground animation.
+- The live demo link opens the playground on GitHub Pages.
 - The manifest's `homepage` points at the documentation site.
+
+## [21.0.2] - 2026-12-31
+
+### Changed
+
+- The Angular 21 line carries the README and manifest changes listed under 22.0.2.
 
 ## [22.0.1] - 2026-12-29
 
@@ -69,7 +79,9 @@ and Node 20.19 or later.
 - Replaced the internal use of Angular's private signal primitives with the public
   `computed()` API, reducing the risk of breakage across Angular versions.
 
-[unreleased]: https://github.com/martsinlabs/ngx-mq/compare/v22.0.1...HEAD
+[unreleased]: https://github.com/martsinlabs/ngx-mq/compare/v22.0.2...HEAD
+[22.0.2]: https://github.com/martsinlabs/ngx-mq/compare/v22.0.1...v22.0.2
+[21.0.2]: https://github.com/martsinlabs/ngx-mq/compare/v21.0.1...v21.0.2
 [22.0.1]: https://github.com/martsinlabs/ngx-mq/compare/v22.0.0...v22.0.1
 [21.0.1]: https://github.com/martsinlabs/ngx-mq/compare/v21.0.0...v21.0.1
 [22.0.0]: https://github.com/martsinlabs/ngx-mq/compare/v3.1.0...v22.0.0
