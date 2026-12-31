@@ -34,6 +34,11 @@ export default defineConfig({
         // Browser chrome color per scheme. The values mirror the canvas backgrounds.
         { tag: 'meta', attrs: { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#17161d' } },
         { tag: 'meta', attrs: { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#fbfbfc' } },
+        // The social card every page unfurls with. Starlight already declares the large-image Twitter card.
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://martsinlabs.github.io/ngx-mq/og.png' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1280' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '640' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://martsinlabs.github.io/ngx-mq/og.png' } },
       ],
       components: {
         Banner: './src/components/Banner.astro',
