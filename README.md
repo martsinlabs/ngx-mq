@@ -12,7 +12,7 @@ Small, reactive, and SSR-safe media queries for Angular. Every breakpoint and me
 
 **[Documentation](https://martsinlabs.github.io/ngx-mq)** &middot; **[Live demo](https://martsinlabs.github.io/ngx-mq-demo/)**
 
-[![The playground's width readout on the Desktop, Tablet, and Phone presets, with the three breakpoint signals flipping under it](assets/readme-demo.gif)](https://martsinlabs.github.io/ngx-mq-demo/)
+[![The playground frame dragged by its handle through the Desktop, Phone, and Tablet widths, with the three breakpoint signals flipping under it](assets/readme-demo.gif)](https://martsinlabs.github.io/ngx-mq-demo/)
 
 ## Install
 
