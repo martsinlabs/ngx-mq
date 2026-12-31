@@ -217,7 +217,7 @@ starlight-toc nav a[aria-current='true'] {
   color: var(--sl-color-white);
 }
 
-/* Tables: strong column labels, hairline rows, no stripes. */
+/* Tables: a hairline grid around every cell, strong column labels, no stripes. */
 .sl-markdown-content table {
   width: 100%;
   border-collapse: collapse;
@@ -228,12 +228,12 @@ starlight-toc nav a[aria-current='true'] {
   font-weight: 600;
   color: var(--sl-color-white);
   text-align: start;
-  border-bottom: 1px solid var(--sl-color-hairline);
+  border: 1px solid var(--sl-color-hairline);
   padding: 0.5rem 0.75rem;
 }
 
 .sl-markdown-content td {
-  border-bottom: 1px solid var(--sl-color-hairline-light);
+  border: 1px solid var(--sl-color-hairline);
   padding: 0.55rem 0.75rem;
   vertical-align: top;
 }
