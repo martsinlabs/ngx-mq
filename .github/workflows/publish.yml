@@ -11,7 +11,7 @@ jobs:
 
     permissions:
       id-token: write
-      contents: read
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -55,9 +55,28 @@ jobs:
               ;;
           esac
           echo "NPM_TAG=$NPM_TAG" >> "$GITHUB_ENV"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "Publishing $VERSION under the npm tag $NPM_TAG"
+
+      # The GitHub release carries the CHANGELOG section of the version. A version without one stops
+      # here, before anything reaches npm.
+      - name: Read the release notes from the changelog
+        run: node scripts/changelog-section.mjs "$VERSION" > "$RUNNER_TEMP/release-notes.md"
 
       # Authenticates as the package's trusted publisher through the OIDC token of this run.
       - name: Publish
         working-directory: dist
         run: npm publish --provenance --access public --tag "$NPM_TAG"
+
+      # Only a release on `latest` takes the "Latest" mark. Lines in long-term support and
+      # pre-releases leave it with the newest line.
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$NPM_TAG" in
+            latest) MARK=(--latest) ;;
+            next) MARK=(--prerelease --latest=false) ;;
+            *) MARK=(--latest=false) ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" --title "ngx-mq $VERSION" --notes-file "$RUNNER_TEMP/release-notes.md" "${MARK[@]}"
