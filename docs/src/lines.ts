@@ -84,6 +84,7 @@ function guides(base: string): SidebarEntry {
     page('Combining signals', `${base}guides/composition`),
     page('Server-side rendering', `${base}guides/ssr`),
     page('Recipes', `${base}guides/recipes`),
+    page('CDK BreakpointObserver', `${base}guides/cdk-breakpoint-observer`),
     ANGULAR_VERSIONS,
   ]);
 }
