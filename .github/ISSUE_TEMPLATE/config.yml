@@ -3,3 +3,6 @@ contact_links:
   - name: Documentation
     url: https://martsinlabs.github.io/ngx-mq
     about: API reference and guides. Check here before opening an issue.
+  - name: Questions
+    url: https://github.com/martsinlabs/ngx-mq/discussions/categories/q-a
+    about: Usage questions and anything unclear in the docs go to Discussions.
