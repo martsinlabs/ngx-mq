@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://martsinlabs.github.io/ngx-mq/sitemap-index.xml

@@ -8,6 +8,10 @@ Releases before 3.0.0 are listed on the [tags page](https://github.com/martsinla
 
 ## [Unreleased]
 
+### Changed
+
+- The manifest's `homepage` points at the documentation site.
+
 ## [22.0.1] - 2026-12-29
 
 ### Fixed
