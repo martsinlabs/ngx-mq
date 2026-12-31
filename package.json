@@ -1,6 +1,6 @@
 {
   "name": "ngx-mq",
-  "version": "22.0.1",
+  "version": "22.0.2",
   "description": "Small, reactive, and SSR-safe media queries for Angular. Every breakpoint and media feature as a Signal<boolean>.",
   "repository": {
     "type": "git",
